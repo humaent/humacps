@@ -23,7 +23,7 @@ function render(){
     (editing?'<div class="acts"><button class="chip" data-a="edit" data-id="'+esc(d.id)+'">Sửa</button>'+(assets?'<label class="chip">Đổi ảnh<input type="file" accept="image/*" data-up="'+esc(d.id)+'" hidden></label>':'<button class="chip" data-a="noimg">Đổi ảnh</button>')+'<button class="chip" data-a="del" data-id="'+esc(d.id)+'">Xóa</button></div>':'')+'</article>'}).join("")
     :'<p class="empty">Không tìm thấy nhân vật nào khớp. Thử tên khác hoặc chọn “Tất cả”.</p>';
 }
-function bar(){var ab=$("authBtn");ab.textContent=logged?"Đăng xuất":"Quản trị";ab.dataset.a=logged?"logout":"login";var b=$("adminBar");if(!logged){b.innerHTML="";return}
+function bar(){var ab=$("authBtn");ab.textContent=logged?"Đăng xuất":"Rất vui khi được gặp bạn ♥";:"Quản trị";ab.dataset.a=logged?"logout":"login";var b=$("adminBar");if(!logged){b.innerHTML="";return}
   b.innerHTML='<div class="adm"><button class="chip" data-a="mode" aria-pressed="'+editing+'">Chế độ quản lý</button>'+(canEdit?'':'<span class="dirty">Tài khoản Claude đang dùng chưa có quyền xuất bản nên thay đổi sẽ không được lưu.</span>')+
   (editing?'<button class="chip" data-a="add">+ Thêm sản phẩm</button><button class="chip" data-a="groups">Quản lý nhóm</button><button class="chip" data-a="rules">Sửa luật thuê</button><button class="chip pub" data-a="save"'+(dirty?'':' disabled')+'>Lưu lên GitHub</button>'+(dirty?'<span class="dirty">Có thay đổi chưa lưu lên GitHub</span>':''):'')+'<span id="msg" class="dirty"></span></div>'}
 function mark(){dirty=true;bar();chips();render();rules()}
