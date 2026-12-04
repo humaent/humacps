@@ -24,21 +24,27 @@
   "items": [
     {
       "id": "s0",
-      "n": "Ahri chiêu hồn thiên hồ",
+      "n": "Ahri Chiêu Hồn Thiên Hồ",
       "g": "L",
       "t": 180,
       "s": 450,
       "f": 550,
-      "img": ""
+      "img": "images/s0-mx8vnnag.jpg",
+      "fx": 91.3,
+      "fy": 56.8,
+      "z": 1
     },
     {
       "id": "s1",
-      "n": "Syndra tự tại du linh",
+      "n": "Syndr Tự Tại Du Linh",
       "g": "L",
       "t": 160,
       "s": 400,
       "f": 500,
-      "img": ""
+      "img": "images/s1-mx8vodvi.jpg",
+      "fx": 72.6,
+      "fy": 51.7,
+      "z": 1
     },
     {
       "id": "s2",
@@ -47,7 +53,10 @@
       "t": 160,
       "s": 400,
       "f": 500,
-      "img": ""
+      "img": "images/s2-mx8vp20q.jpg",
+      "fx": 50,
+      "fy": 50,
+      "z": 1
     },
     {
       "id": "s3",
@@ -56,7 +65,10 @@
       "t": 160,
       "s": 400,
       "f": 500,
-      "img": ""
+      "img": "images/s3-mx8vpzr9.jpg",
+      "fx": 50,
+      "fy": 50,
+      "z": 1
     },
     {
       "id": "s4",
