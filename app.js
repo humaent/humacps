@@ -1,12 +1,14 @@
 var $=function(i){return document.getElementById(i)};
 function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
 var S={groups:[],items:[],rules:{hours:[],cols:["",""],rows:[],notes:[]}};
-var cat="",logged=false,canEdit=true,editing=false,dirty=false,art=null,assets=true,SESS={};
+var cat="",logged=false,canEdit=true,editing=false,dirty=false,art=null,assets=true,SESS={},PEND={},GH={owner:"humaent",repo:"humacps"};
 function grp(id){return S.groups.filter(function(g){return g.id===id})[0]||{name:"Khác",h:230}}
 function safeImg(u){return /^(images\/|https:\/\/)/.test(u||"")?u:""}
 function pr(v){return v?v+"k":"Chưa có"}
+function nv(v,def){return v==null||isNaN(+v)?def:+v}
+function pos(d){var x=nv(d.fx,50),y=nv(d.fy,50),z=nv(d.z,1);return "object-position:"+x+"% "+y+"%;transform-origin:"+x+"% "+y+"%;transform:scale("+z+")"}
 function tile(d){var g=grp(d.g),im=safeImg(d.img);
-  return '<div class="tile" style="background:linear-gradient(135deg,hsl('+g.h+' 55% 36%),hsl('+g.h+' 60% 14%))">'+(im?'<img src="'+esc(SESS[im]||im)+'" alt="'+esc(d.n)+'" loading="lazy">':'')+'<span>'+esc(g.name)+'</span></div>'}
+  return '<div class="tile" style="background:linear-gradient(135deg,hsl('+g.h+' 55% 36%),hsl('+g.h+' 60% 14%))">'+(im?'<img src="'+esc(SESS[im]||im)+'" alt="'+esc(d.n)+'" loading="lazy" style="'+pos(d)+'">':'')+'<span>'+esc(g.name)+'</span></div>'}
 function chips(){
   var all=[{id:"",name:"Tất cả"}].concat(S.groups);
   $("chips").innerHTML=all.map(function(g){var n=S.items.filter(function(d){return !g.id||d.g===g.id}).length;
@@ -23,7 +25,7 @@ function render(){
 }
 function bar(){var ab=$("authBtn");ab.textContent=logged?"Đăng xuất":"Quản trị";ab.dataset.a=logged?"logout":"login";var b=$("adminBar");if(!logged){b.innerHTML="";return}
   b.innerHTML='<div class="adm"><button class="chip" data-a="mode" aria-pressed="'+editing+'">Chế độ quản lý</button>'+(canEdit?'':'<span class="dirty">Tài khoản Claude đang dùng chưa có quyền xuất bản nên thay đổi sẽ không được lưu.</span>')+
-  (editing?'<button class="chip" data-a="add">+ Thêm sản phẩm</button><button class="chip" data-a="groups">Quản lý nhóm</button><button class="chip" data-a="rules">Sửa luật thuê</button>'+(dirty?'<span class="dirty">Thay đổi chỉ xem tạm trên máy này, chưa lưu vào trang</span>':''):'')+'<span id="msg" class="dirty"></span></div>'}
+  (editing?'<button class="chip" data-a="add">+ Thêm sản phẩm</button><button class="chip" data-a="groups">Quản lý nhóm</button><button class="chip" data-a="rules">Sửa luật thuê</button><button class="chip pub" data-a="save"'+(dirty?'':' disabled')+'>Lưu lên GitHub</button>'+(dirty?'<span class="dirty">Có thay đổi chưa lưu lên GitHub</span>':''):'')+'<span id="msg" class="dirty"></span></div>'}
 function mark(){dirty=true;bar();chips();render();rules()}
 
 function shrink(f){return createImageBitmap(f).then(function(bm){var s=Math.min(1,900/Math.max(bm.width,bm.height)),c=document.createElement("canvas");c.width=Math.round(bm.width*s);c.height=Math.round(bm.height*s);c.getContext("2d").drawImage(bm,0,0,c.width,c.height);
@@ -38,14 +40,24 @@ function openEdit(id){
   '<p class="note">Để 0 nếu không có giá cho mục đó.</p><div id="pv"></div>'+
   (assets?'<label>Hình ảnh<input id="fi" type="file" accept="image/*"></label>':'<p class="note">Chỉ chủ sở hữu hoặc biên tập viên mới tải được ảnh.</p>')+
   '<p class="note" id="em"></p><div class="acts"><button class="chip" id="fx">Hủy</button><button class="chip pub" id="fsv">Lưu</button></div></div>';
-  function pv(){var im=safeImg(cur.img);$("pv").innerHTML=im?'<img class="pvi" src="'+esc(SESS[im]||im)+'" alt=""><button class="chip" id="fr">Xóa ảnh</button>':'<p class="note">Chưa có ảnh</p>';
-    if(im)$("fr").onclick=function(){cur.img="";pv()}}
+  function pv(){var im=safeImg(cur.img);
+    if(!im){$("pv").innerHTML='<p class="note">Chưa có ảnh</p>';return}
+    $("pv").innerHTML='<p class="note">Kéo ảnh để chỉnh vị trí, dùng thanh trượt để phóng to. Khung này có tỉ lệ giống ô hiển thị ngoài trang và chỉ áp dụng khi bạn bấm Lưu.</p><div class="pf" id="pf"><img id="pimg" src="'+esc(SESS[im]||im)+'" alt="" style="'+pos(cur)+'"></div><label>Phóng to<input id="zr" type="range" min="1" max="3" step="0.05" value="'+nv(cur.z,1)+'"></label><div class="acts" style="padding:0 0 8px"><button class="chip" id="fz">Đặt lại vị trí</button><button class="chip" id="fr">Xóa ảnh</button></div>';
+    var pf=$("pf"),pi=$("pimg"),dr=null;
+    function ap(){pi.setAttribute("style",pos(cur))}
+    pf.onpointerdown=function(e){dr={x:e.clientX,y:e.clientY};pf.setPointerCapture(e.pointerId);pf.style.cursor="grabbing"};
+    pf.onpointermove=function(e){if(!dr)return;var w=pf.clientWidth,h=pf.clientHeight;
+      cur.fx=Math.max(0,Math.min(100,nv(cur.fx,50)-(e.clientX-dr.x)/w*100));cur.fy=Math.max(0,Math.min(100,nv(cur.fy,50)-(e.clientY-dr.y)/h*100));dr={x:e.clientX,y:e.clientY};ap()};
+    pf.onpointerup=pf.onpointercancel=function(){dr=null;pf.style.cursor="grab"};
+    $("zr").oninput=function(){cur.z=+$("zr").value;ap()};
+    $("fz").onclick=function(){cur.fx=50;cur.fy=50;cur.z=1;pv()};
+    $("fr").onclick=function(){cur.img="";pv()}}
   pv();
   if(assets)$("fi").onchange=function(e){var f=e.target.files[0];if(!f)return;$("pv").textContent="Đang tải ảnh...";
-    shrink(f).then(function(b){return local(b,cur.id)}).then(function(r){cur.img=r.url;pv()}).catch(function(){$("pv").textContent="Không tải được ảnh, thử ảnh khác."})};
+    shrink(f).then(function(b){return local(b,cur.id)}).then(function(r){cur.img=r.url;cur.fx=50;cur.fy=50;cur.z=1;pv()}).catch(function(){$("pv").textContent="Không tải được ảnh, thử ảnh khác."})};
   $("fx").onclick=function(){d.close()};
   $("fsv").onclick=function(){var n=$("fn").value.trim();if(!n){$("em").textContent="Hãy nhập tên.";return}
-    cur.n=n;cur.g=$("fg").value;cur.t=Math.max(0,+$("ft").value||0);cur.s=Math.max(0,+$("fs2").value||0);cur.f=Math.max(0,+$("ff").value||0);
+    cur.n=n;cur.g=$("fg").value;cur.t=Math.max(0,+$("ft").value||0);cur.s=Math.max(0,+$("fs2").value||0);cur.f=Math.max(0,+$("ff").value||0);if(cur.fx!=null){cur.fx=Math.round(cur.fx*10)/10;cur.fy=Math.round(cur.fy*10)/10}if(cur.z!=null)cur.z=Math.round(cur.z*100)/100;
     if(isNew)S.items.unshift(cur);else S.items=S.items.map(function(x){return x.id===cur.id?cur:x});
     d.close();mark()};
   d.showModal();
@@ -92,23 +104,48 @@ function openRules(){var R=JSON.parse(JSON.stringify(S.rules)),d=$("dlg");
     $("rs").onclick=function(){collect();R.rows=R.rows.filter(function(r){return r.k||r.a});S.rules=R;d.close();mark()};
   }
   paint();d.showModal()}
+function tok(){try{return sessionStorage.getItem("ght")||""}catch(x){return ""}}
+function b64(t){var b=new TextEncoder().encode(t),r="";b.forEach(function(c){r+=String.fromCharCode(c)});return btoa(r)}
+function blob64(b){return new Promise(function(res,rej){var r=new FileReader();r.onload=function(){res(r.result.split(",")[1])};r.onerror=rej;r.readAsDataURL(b)})}
+function gh(path,opt){opt=opt||{};opt.headers={"Authorization":"Bearer "+tok(),"Accept":"application/vnd.github+json","X-GitHub-Api-Version":"2022-11-28"};
+  return fetch("https://api.github.com/repos/"+GH.owner+"/"+GH.repo+"/contents/"+path,opt).then(function(r){if(r.ok)return r.json();var e=new Error("http");e.status=r.status;throw e})}
+function putFile(path,c,msg){return gh(path).catch(function(e){if(e.status===404)return null;throw e}).then(function(cur){var body={message:msg,content:c};if(cur&&cur.sha)body.sha=cur.sha;return gh(path,{method:"PUT",body:JSON.stringify(body)})})}
+function say(t){var m=$("msg");if(m)m.textContent=t}
+function askToken(){var d=$("dlg");
+  d.innerHTML='<div class="f"><h2>Kết nối GitHub</h2><p class="note">Để lưu thẳng vào kho '+GH.owner+'/'+GH.repo+', dán mã truy cập cá nhân (token) của GitHub. Tạo tại GitHub: Settings > Developer settings > Fine-grained tokens, chọn đúng kho này và cấp quyền Contents: Read and write. Token chỉ lưu trong tab này, mất khi đóng tab hoặc đăng xuất. Không chia sẻ token cho người khác.</p><label>Token<input id="tk" type="password" autocomplete="off"></label><div class="acts"><button class="chip" id="tx">Hủy</button><button class="chip pub" id="tg">Lưu token và tiếp tục</button></div></div>';
+  $("tx").onclick=function(){d.close()};
+  $("tg").onclick=function(){var v=$("tk").value.trim();if(!v)return;try{sessionStorage.setItem("ght",v)}catch(x){}d.close();save()};
+  d.showModal()}
+function save(){
+  if(!tok()){askToken();return}
+  var used=S.items.map(function(d){return d.img}),ps=Object.keys(PEND).filter(function(p){return used.indexOf(p)>-1});
+  say("Đang lưu lên GitHub...");
+  ps.reduce(function(chain,p){return chain.then(function(){return blob64(PEND[p]).then(function(c){return putFile(p,c,"Thêm ảnh "+p)})})},Promise.resolve())
+  .then(function(){return putFile("data.json",b64(JSON.stringify(S,null,2)+"\n"),"Cập nhật dữ liệu từ trang quản trị")})
+  .then(function(){dirty=false;PEND={};bar();say("Đã lưu lên GitHub. Trang công khai sẽ cập nhật sau khoảng 1 đến 2 phút.")})
+  .catch(function(e){
+    if(e.status===401){try{sessionStorage.removeItem("ght")}catch(x){}say("Token không đúng hoặc đã hết hạn. Bấm Lưu lên GitHub để nhập lại.")}
+    else if(e.status===403||e.status===404)say("Token chưa có quyền ghi vào kho "+GH.owner+"/"+GH.repo+".");
+    else say("Không lưu được ("+(e.status||"lỗi mạng")+"). Thử lại sau.")})}
+window.onbeforeunload=function(e){if(dirty){e.preventDefault();e.returnValue=""}};
 function dl(b,n){var a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=n;document.body.appendChild(a);a.click();a.remove()}
-function local(b,id){var n=id+"-"+Date.now().toString(36)+".jpg",p="images/"+n;SESS[p]=URL.createObjectURL(b);dl(b,n);return Promise.resolve({url:p})}
+function local(b,id){var n=id+"-"+Date.now().toString(36)+".jpg",p="images/"+n;SESS[p]=URL.createObjectURL(b);PEND[p]=b;return Promise.resolve({url:p})}
 
 document.addEventListener("click",function(e){var b=e.target.closest("[data-a]");if(!b)return;var a=b.dataset.a,id=b.dataset.id;
   if(a==="login")openLogin();
   else if(a==="noimg"){var mm=$("msg");if(mm)mm.textContent="Cần mở trang bằng tài khoản Claude chủ sở hữu hoặc biên tập viên để tải ảnh."}
-  else if(a==="logout"){logged=false;editing=false;try{sessionStorage.removeItem("hm")}catch(x){}bar();render()}
+  else if(a==="logout"){logged=false;editing=false;try{sessionStorage.removeItem("hm");sessionStorage.removeItem("ght")}catch(x){}bar();render()}
   else if(a==="mode"){editing=!editing;bar();render()}
   else if(a==="add"){S.groups.length?openEdit():openGroups()}
   else if(a==="edit")openEdit(id);
   else if(a==="groups")openGroups();
   else if(a==="rules")openRules();
+  else if(a==="save")save();
   else if(a==="del"){if(b.dataset.arm){S.items=S.items.filter(function(d){return d.id!==id});mark()}
     else{b.dataset.arm=1;b.textContent="Bấm lại để xóa";setTimeout(function(){delete b.dataset.arm;b.textContent="Xóa"},3000)}}
 });
 document.addEventListener("change",function(e){var i=e.target.closest&&e.target.closest("input[data-up]");if(!i||!i.files[0]||!assets)return;var id=i.dataset.up,m=$("msg");if(m)m.textContent="Đang tải ảnh...";
-  shrink(i.files[0]).then(function(b){return local(b,id)}).then(function(r){S.items.forEach(function(d){if(d.id===id)d.img=r.url});mark();var m2=$("msg");if(m2)m2.textContent="Đã cập nhật ảnh. Nhớ bấm Xuất bản thay đổi."}).catch(function(){var m2=$("msg");if(m2)m2.textContent="Không tải được ảnh, thử ảnh khác."})});
+  shrink(i.files[0]).then(function(b){return local(b,id)}).then(function(r){S.items.forEach(function(d){if(d.id===id){d.img=r.url;d.fx=50;d.fy=50;d.z=1}});mark();var m2=$("msg");if(m2)m2.textContent="Đã cập nhật ảnh. Nhớ bấm Xuất bản thay đổi."}).catch(function(){var m2=$("msg");if(m2)m2.textContent="Không tải được ảnh, thử ảnh khác."})});
 $("chips").onclick=function(e){var b=e.target.closest(".chip");if(!b)return;cat=b.dataset.g;chips();render()};
 $("q").oninput=render;$("sort").onchange=render;
 fetch("data.json",{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){S=j;chips();render();rules()}).catch(function(){$("grid").innerHTML='<p class="empty">Không tải được data.json. Hãy mở trang qua GitHub Pages hoặc một máy chủ web, không mở trực tiếp file.</p>'});
