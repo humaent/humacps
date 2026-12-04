@@ -14,8 +14,11 @@ function safeImg(u){return /^(images\/|https:\/\/)/.test(u||"")?u:""}
 function pr(v){return v?v+"k":"Chưa có"}
 function nv(v,def){return v==null||isNaN(+v)?def:+v}
 function pos(d){var x=nv(d.fx,50),y=nv(d.fy,50),z=nv(d.z,1);return "object-position:"+x+"% "+y+"%;transform-origin:"+x+"% "+y+"%;transform:scale("+z+")"}
+function bub(d){var a=szs(d);if(!a.length)return "";
+  var l=a.indexOf(FREE)>-1?[FREE]:SIZES.filter(function(z){return a.indexOf(z)>-1});if(!l.length)return "";
+  return '<div class="szw" role="img" aria-label="Size '+esc(szText(d))+'" title="Size '+esc(szText(d))+'">'+l.map(function(z){return '<i class="szb'+(z===FREE?' fr':'')+'">'+(z===FREE?'Free':esc(z))+'</i>'}).join("")+'</div>'}
 function tile(d){var gl=gs(d),g=grp(gl[0]),im=safeImg(d.img);
-  return '<div class="tile" style="background:linear-gradient(135deg,hsl('+g.h+' 55% 36%),hsl('+g.h+' 60% 14%))">'+(im?'<img src="'+esc(SESS[im]||im)+'" alt="'+esc(d.n)+'" loading="lazy" style="'+pos(d)+'">':'')+gl.map(function(i){return '<span>'+esc(grp(i).name)+'</span>'}).join("")+'</div>'}
+  return '<div class="tile" style="background:linear-gradient(135deg,hsl('+g.h+' 55% 36%),hsl('+g.h+' 60% 14%))">'+(im?'<img src="'+esc(SESS[im]||im)+'" alt="'+esc(d.n)+'" loading="lazy" style="'+pos(d)+'">':'')+gl.map(function(i){return '<span>'+esc(grp(i).name)+'</span>'}).join("")+bub(d)+'</div>'}
 function chips(){
   var all=[{id:"",name:"Tất cả"}].concat(S.groups);
   $("chips").innerHTML=all.map(function(g){var n=S.items.filter(function(d){return !g.id||gs(d).indexOf(g.id)>-1}).length;
@@ -26,7 +29,7 @@ function render(){
   var l=S.items.filter(function(d){return (!cat||gs(d).indexOf(cat)>-1)&&d.n.toLowerCase().indexOf(q)>-1&&(!sf||szs(d).indexOf(sf)>-1||szs(d).indexOf(FREE)>-1)});
   if(k)l=l.slice().sort(function(a,b){return (a[k]||1e9)-(b[k]||1e9)});
   $("grid").innerHTML=l.length?l.map(function(d){
-    return '<article class="card">'+tile(d)+'<h3>'+esc(d.n)+'</h3>'+(szText(d)?'<div class="sz">Size: '+esc(szText(d))+'</div>':'')+'<div class="prices"><div><small>Test</small><b>'+pr(d.t)+'</b></div><div><small>Shoot</small><b>'+pr(d.s)+'</b></div><div><small>Fes</small><b>'+pr(d.f)+'</b></div></div>'+
+    return '<article class="card">'+tile(d)+'<h3>'+esc(d.n)+'</h3>'+'<div class="prices"><div><small>Test</small><b>'+pr(d.t)+'</b></div><div><small>Shoot</small><b>'+pr(d.s)+'</b></div><div><small>Fes</small><b>'+pr(d.f)+'</b></div></div>'+
     (editing?'<div class="acts"><button class="chip" data-a="edit" data-id="'+esc(d.id)+'">Sửa</button>'+(assets?'<label class="chip">Đổi ảnh<input type="file" accept="image/*" data-up="'+esc(d.id)+'" hidden></label>':'<button class="chip" data-a="noimg">Đổi ảnh</button>')+'<button class="chip" data-a="del" data-id="'+esc(d.id)+'">Xóa</button></div>':'')+'</article>'}).join("")
     :'<p class="empty">Không tìm thấy nhân vật nào khớp. Thử tên khác hoặc chọn “Tất cả”.</p>';
 }
