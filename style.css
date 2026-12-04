@@ -78,3 +78,6 @@ fieldset{border:1.5px solid var(--line);border-radius:10px;margin:12px 0;padding
 .tile{flex-wrap:wrap;gap:4px;align-content:flex-end}
 .gs label{display:inline-flex;align-items:center;gap:6px;margin:4px 16px 4px 0;color:var(--cream);font-size:15px}
 .gs input{display:inline-block;width:auto;margin:0}
+.ol{max-height:50vh;overflow:auto;margin:10px 0}
+.oname{flex:1;align-self:center;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.grow .chip{flex:none}
