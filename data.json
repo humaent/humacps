@@ -1,16 +1,6 @@
 {
   "groups": [
     {
-      "id": "gmx97l7by",
-      "name": "Đồ nữ",
-      "h": 300
-    },
-    {
-      "id": "gmx8x8mcm",
-      "name": "Đồ nam",
-      "h": 340
-    },
-    {
       "id": "L",
       "name": "Liên Minh Huyền Thoại",
       "h": 222
@@ -29,6 +19,16 @@
       "id": "A",
       "name": "Anime/Game",
       "h": 195
+    },
+    {
+      "id": "gmx97l7by",
+      "name": "Đồ nữ",
+      "h": 300
+    },
+    {
+      "id": "gmx8x8mcm",
+      "name": "Đồ nam",
+      "h": 340
     },
     {
       "id": "T",
