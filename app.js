@@ -1,7 +1,7 @@
 var $=function(i){return document.getElementById(i)};
 function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
 var S={groups:[],items:[],rules:{hours:[],cols:["",""],rows:[],notes:[]}};
-var cat="",logged=false,canEdit=true,editing=false,dirty=false,art=null,assets=true,SESS={},PEND={},GH={owner:"humaent",repo:"humacps"};
+var cat="",logged=false,canEdit=true,editing=false,dirty=false,art=null,assets=true,SESS={},PEND={},GH={owner:"humaent",repo:"humacps"},loaded=false;
 function grp(id){return S.groups.filter(function(g){return g.id===id})[0]||{name:"Khác",h:230}}
 function safeImg(u){return /^(images\/|https:\/\/)/.test(u||"")?u:""}
 function pr(v){return v?v+"k":"Chưa có"}
@@ -23,7 +23,7 @@ function render(){
     (editing?'<div class="acts"><button class="chip" data-a="edit" data-id="'+esc(d.id)+'">Sửa</button>'+(assets?'<label class="chip">Đổi ảnh<input type="file" accept="image/*" data-up="'+esc(d.id)+'" hidden></label>':'<button class="chip" data-a="noimg">Đổi ảnh</button>')+'<button class="chip" data-a="del" data-id="'+esc(d.id)+'">Xóa</button></div>':'')+'</article>'}).join("")
     :'<p class="empty">Không tìm thấy nhân vật nào khớp. Thử tên khác hoặc chọn “Tất cả”.</p>';
 }
-function bar(){var ab=$("authBtn");ab.textContent=logged?"Đăng xuất":"Rất vui khi được gặp bạn ♥";:"Quản trị";ab.dataset.a=logged?"logout":"login";var b=$("adminBar");if(!logged){b.innerHTML="";return}
+function bar(){var ab=$("authBtn");ab.textContent=logged?"Đăng xuất":"Rất vui khi được gặp bạn ♥";ab.dataset.a=logged?"logout":"login";var b=$("adminBar");if(!logged){b.innerHTML="";return}
   b.innerHTML='<div class="adm"><button class="chip" data-a="mode" aria-pressed="'+editing+'">Chế độ quản lý</button>'+(canEdit?'':'<span class="dirty">Tài khoản Claude đang dùng chưa có quyền xuất bản nên thay đổi sẽ không được lưu.</span>')+
   (editing?'<button class="chip" data-a="add">+ Thêm sản phẩm</button><button class="chip" data-a="groups">Quản lý nhóm</button><button class="chip" data-a="rules">Sửa luật thuê</button><button class="chip pub" data-a="save"'+(dirty?'':' disabled')+'>Lưu lên GitHub</button>'+(dirty?'<span class="dirty">Có thay đổi chưa lưu lên GitHub</span>':''):'')+'<span id="msg" class="dirty"></span></div>'}
 function mark(){dirty=true;bar();chips();render();rules()}
@@ -117,6 +117,7 @@ function askToken(){var d=$("dlg");
   $("tg").onclick=function(){var v=$("tk").value.trim();if(!v)return;try{sessionStorage.setItem("ght",v)}catch(x){}d.close();save()};
   d.showModal()}
 function save(){
+  if(!loaded||!S.items.length){say("Chưa tải được dữ liệu sản phẩm nên không lưu, để tránh ghi đè lên data.json.");return}
   if(!tok()){askToken();return}
   var used=S.items.map(function(d){return d.img}),ps=Object.keys(PEND).filter(function(p){return used.indexOf(p)>-1});
   say("Đang lưu lên GitHub...");
@@ -148,6 +149,6 @@ document.addEventListener("change",function(e){var i=e.target.closest&&e.target.
   shrink(i.files[0]).then(function(b){return local(b,id)}).then(function(r){S.items.forEach(function(d){if(d.id===id){d.img=r.url;d.fx=50;d.fy=50;d.z=1}});mark();var m2=$("msg");if(m2)m2.textContent="Đã cập nhật ảnh. Nhớ bấm Xuất bản thay đổi."}).catch(function(){var m2=$("msg");if(m2)m2.textContent="Không tải được ảnh, thử ảnh khác."})});
 $("chips").onclick=function(e){var b=e.target.closest(".chip");if(!b)return;cat=b.dataset.g;chips();render()};
 $("q").oninput=render;$("sort").onchange=render;
-fetch("data.json",{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){S=j;chips();render();rules()}).catch(function(){$("grid").innerHTML='<p class="empty">Không tải được data.json. Hãy mở trang qua GitHub Pages hoặc một máy chủ web, không mở trực tiếp file.</p>'});
+fetch("data.json",{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){S=j;loaded=true;chips();render();rules()}).catch(function(){$("grid").innerHTML='<p class="empty">Không tải được data.json. Hãy mở trang qua GitHub Pages hoặc một máy chủ web, không mở trực tiếp file.</p>'});
 try{logged=sessionStorage.getItem("hm")==="1"}catch(x){}bar();
 var rd=$("rulesDlg");$("rulesBtn").onclick=function(){rd.showModal()};$("rx2").onclick=function(){rd.close()};rd.onclick=function(e){if(e.target===rd)rd.close()};
