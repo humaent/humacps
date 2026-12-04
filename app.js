@@ -21,9 +21,9 @@ function render(){
     (editing?'<div class="acts"><button class="chip" data-a="edit" data-id="'+esc(d.id)+'">Sửa</button>'+(assets?'<label class="chip">Đổi ảnh<input type="file" accept="image/*" data-up="'+esc(d.id)+'" hidden></label>':'<button class="chip" data-a="noimg">Đổi ảnh</button>')+'<button class="chip" data-a="del" data-id="'+esc(d.id)+'">Xóa</button></div>':'')+'</article>'}).join("")
     :'<p class="empty">Không tìm thấy nhân vật nào khớp. Thử tên khác hoặc chọn “Tất cả”.</p>';
 }
-function bar(){var b=$("adminBar");if(!logged){b.innerHTML="";return}
-  b.innerHTML='<div class="adm"><button class="chip" data-a="mode" aria-pressed="'+editing+'">Chế độ quản lý</button><button class="chip" data-a="logout">Đăng xuất</button>'+(canEdit?'':'<span class="dirty">Tài khoản Claude đang dùng chưa có quyền xuất bản nên thay đổi sẽ không được lưu.</span>')+
-  (editing?'<button class="chip" data-a="add">+ Thêm sản phẩm</button><button class="chip" data-a="groups">Quản lý nhóm</button><button class="chip" data-a="rules">Sửa luật thuê</button><button class="chip pub" data-a="pub">Tải data.json</button>'+(dirty?'<span class="dirty">Có thay đổi chưa tải về data.json</span>':''):'')+'<span id="msg" class="dirty"></span></div>'}
+function bar(){var ab=$("authBtn");ab.textContent=logged?"Đăng xuất":"Quản trị";ab.dataset.a=logged?"logout":"login";var b=$("adminBar");if(!logged){b.innerHTML="";return}
+  b.innerHTML='<div class="adm"><button class="chip" data-a="mode" aria-pressed="'+editing+'">Chế độ quản lý</button>'+(canEdit?'':'<span class="dirty">Tài khoản Claude đang dùng chưa có quyền xuất bản nên thay đổi sẽ không được lưu.</span>')+
+  (editing?'<button class="chip" data-a="add">+ Thêm sản phẩm</button><button class="chip" data-a="groups">Quản lý nhóm</button><button class="chip" data-a="rules">Sửa luật thuê</button>'+(dirty?'<span class="dirty">Thay đổi chỉ xem tạm trên máy này, chưa lưu vào trang</span>':''):'')+'<span id="msg" class="dirty"></span></div>'}
 function mark(){dirty=true;bar();chips();render();rules()}
 
 function shrink(f){return createImageBitmap(f).then(function(bm){var s=Math.min(1,900/Math.max(bm.width,bm.height)),c=document.createElement("canvas");c.width=Math.round(bm.width*s);c.height=Math.round(bm.height*s);c.getContext("2d").drawImage(bm,0,0,c.width,c.height);
@@ -94,7 +94,6 @@ function openRules(){var R=JSON.parse(JSON.stringify(S.rules)),d=$("dlg");
   paint();d.showModal()}
 function dl(b,n){var a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=n;document.body.appendChild(a);a.click();a.remove()}
 function local(b,id){var n=id+"-"+Date.now().toString(36)+".jpg",p="images/"+n;SESS[p]=URL.createObjectURL(b);dl(b,n);return Promise.resolve({url:p})}
-function pub(){dl(new Blob([JSON.stringify(S,null,2)],{type:"application/json"}),"data.json");var m=$("msg");if(m)m.textContent="Đã tải data.json. Chép đè vào kho GitHub, cùng các ảnh mới tải về vào thư mục images."}
 
 document.addEventListener("click",function(e){var b=e.target.closest("[data-a]");if(!b)return;var a=b.dataset.a,id=b.dataset.id;
   if(a==="login")openLogin();
@@ -104,8 +103,7 @@ document.addEventListener("click",function(e){var b=e.target.closest("[data-a]")
   else if(a==="add"){S.groups.length?openEdit():openGroups()}
   else if(a==="edit")openEdit(id);
   else if(a==="groups")openGroups();
-  else if(a==="rules")openRules();
-  else if(a==="pub")pub();
+  else if(a==="rules"){$("rules").open=true;openRules()}
   else if(a==="del"){if(b.dataset.arm){S.items=S.items.filter(function(d){return d.id!==id});mark()}
     else{b.dataset.arm=1;b.textContent="Bấm lại để xóa";setTimeout(function(){delete b.dataset.arm;b.textContent="Xóa"},3000)}}
 });
@@ -115,3 +113,4 @@ $("chips").onclick=function(e){var b=e.target.closest(".chip");if(!b)return;cat=
 $("q").oninput=render;$("sort").onchange=render;
 fetch("data.json",{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){S=j;chips();render();rules()}).catch(function(){$("grid").innerHTML='<p class="empty">Không tải được data.json. Hãy mở trang qua GitHub Pages hoặc một máy chủ web, không mở trực tiếp file.</p>'});
 try{logged=sessionStorage.getItem("hm")==="1"}catch(x){}bar();
+var rl=document.querySelector('a[href="#rules"]');if(rl)rl.onclick=function(){$("rules").open=true};
