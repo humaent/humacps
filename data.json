@@ -97,49 +97,62 @@
       "n": "Yone Tà Ảnh Song Kiếm",
       "g": [
         "L",
-        "gmx8x9elt"
+        "gmx8x9elt",
+        "gmx8x8mcm"
       ],
       "t": 250,
       "s": 650,
       "f": 700,
-      "img": ""
+      "img": "images/s4-mx8y9mur.jpg",
+      "fx": 22.7,
+      "fy": 56.8,
+      "z": 1
     },
     {
       "id": "s5",
-      "n": "Missfortune battle bunny",
+      "n": "Missfortune Battle Bunny",
       "g": [
         "L"
       ],
       "t": 160,
       "s": 400,
       "f": 500,
-      "img": ""
+      "img": "images/s5-mx8yacc5.jpg",
+      "fx": 67.7,
+      "fy": 15.3,
+      "z": 1.3
     },
     {
       "id": "s6",
-      "n": "Missfortune giả lập",
+      "n": "Missfortune Giả Lập",
       "g": [
         "L"
       ],
       "t": 130,
       "s": 300,
       "f": 400,
-      "img": ""
+      "img": "images/s6-mx8yb33p.jpg",
+      "fx": 81.9,
+      "fy": 36,
+      "z": 1.1
     },
     {
       "id": "s7",
-      "n": "Missfortune bội ước hàng hiệu",
+      "n": "Missfortune Bội Ước Hàng Hiệu",
       "g": [
         "L"
       ],
       "t": 160,
       "s": 400,
       "f": 500,
-      "img": ""
+      "img": "images/s7-mx8ycdxc.jpg",
+      "fx": 62.1,
+      "fy": 0,
+      "z": 1.1
     },
     {
       "id": "s8",
-      "n": "Syndra vệ binh tinh tú hàng hiệu",
+      "n": "Syndra Vệ Binh Tinh Tú Hàng Hiệu",
       "g": [
         "L",
         "S"
@@ -147,11 +160,14 @@
       "t": 180,
       "s": 450,
       "f": 550,
-      "img": ""
+      "img": "images/s8-mx8yd4k3.jpg",
+      "fx": 54,
+      "fy": 44.9,
+      "z": 1.45
     },
     {
       "id": "s9",
-      "n": "Sona vệ binh tinh tú",
+      "n": "Sona Vệ Binh Tinh Tú",
       "g": [
         "L",
         "S"
@@ -159,11 +175,14 @@
       "t": 180,
       "s": 450,
       "f": 550,
-      "img": ""
+      "img": "images/s9-mx8ydqcf.jpg",
+      "fx": 39.1,
+      "fy": 14.3,
+      "z": 1.45
     },
     {
       "id": "s10",
-      "n": "Kaisa vệ binh tinh tú",
+      "n": "Kaisa Vệ Binh Tinh Tú",
       "g": [
         "L",
         "S"
@@ -171,11 +190,14 @@
       "t": 160,
       "s": 400,
       "f": 500,
-      "img": ""
+      "img": "images/s10-mx8yejj0.jpg",
+      "fx": 50,
+      "fy": 50,
+      "z": 1.05
     },
     {
       "id": "s11",
-      "n": "Lulu vệ binh tinh tú",
+      "n": "Lulu Vệ Binh Tinh Tú",
       "g": [
         "L",
         "S"
@@ -183,7 +205,10 @@
       "t": 150,
       "s": 400,
       "f": 450,
-      "img": ""
+      "img": "images/s11-mx8yf3tb.jpg",
+      "fx": 50,
+      "fy": 50,
+      "z": 1
     },
     {
       "id": "s12",
