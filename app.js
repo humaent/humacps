@@ -26,7 +26,7 @@ function render(){
 }
 function bar(){var ab=$("authBtn");ab.textContent=logged?"Đăng xuất":"Rất vui khi được gặp bạn ♥";ab.dataset.a=logged?"logout":"login";var b=$("adminBar");if(!logged){b.innerHTML="";return}
   b.innerHTML='<div class="adm"><button class="chip" data-a="mode" aria-pressed="'+editing+'">Chế độ quản lý</button>'+(canEdit?'':'<span class="dirty">Tài khoản Claude đang dùng chưa có quyền xuất bản nên thay đổi sẽ không được lưu.</span>')+
-  (editing?'<button class="chip" data-a="add">+ Thêm sản phẩm</button><button class="chip" data-a="groups">Quản lý nhóm</button><button class="chip" data-a="rules">Sửa luật thuê</button><button class="chip pub" data-a="save"'+(dirty?'':' disabled')+'>Lưu lên GitHub</button>'+(dirty?'<span class="dirty">Có thay đổi chưa lưu lên GitHub</span>':''):'')+'<span id="msg" class="dirty"></span></div>'}
+  (editing?'<button class="chip" data-a="add">+ Thêm sản phẩm</button><button class="chip" data-a="groups">Quản lý nhóm</button><button class="chip" data-a="order">Sắp xếp sản phẩm</button><button class="chip" data-a="rules">Sửa luật thuê</button><button class="chip pub" data-a="save"'+(dirty?'':' disabled')+'>Lưu lên GitHub</button>'+(dirty?'<span class="dirty">Có thay đổi chưa lưu lên GitHub</span>':''):'')+'<span id="msg" class="dirty"></span></div>'}
 function mark(){dirty=true;bar();chips();render();rules()}
 
 function shrink(f){return createImageBitmap(f).then(function(bm){var s=Math.min(1,900/Math.max(bm.width,bm.height)),c=document.createElement("canvas");c.width=Math.round(bm.width*s);c.height=Math.round(bm.height*s);c.getContext("2d").drawImage(bm,0,0,c.width,c.height);
@@ -63,6 +63,23 @@ function openEdit(id){
     d.close();mark()};
   d.showModal();
 }
+function openOrder(){var d=$("dlg"),f="";
+  function draw(keep){
+    var l=S.items.filter(function(x){return !f||gs(x).indexOf(f)>-1});
+    d.innerHTML='<div class="f"><h2>Sắp xếp sản phẩm</h2><p class="note">Đây là thứ tự hiển thị ngoài trang khi khách chưa chọn sắp xếp theo giá. Dùng ↑ ↓ để dịch từng bước, hoặc ⤒ để đưa lên đầu danh sách.</p>'+
+    '<label>Xem theo nhóm<select id="of"><option value="">Tất cả ('+S.items.length+')</option>'+S.groups.map(function(g){return '<option value="'+esc(g.id)+'"'+(g.id===f?' selected':'')+'>'+esc(g.name)+'</option>'}).join("")+'</select></label>'+
+    '<div class="ol" id="ol">'+(l.length?l.map(function(x,i){var id=esc(x.id);return '<div class="grow"><span class="oname">'+(i+1)+'. '+esc(x.n)+'</span><button class="chip" data-om="'+id+'" data-d="top" aria-label="Đưa lên đầu"'+(i?'':' disabled')+'>⤒</button><button class="chip" data-om="'+id+'" data-d="-1" aria-label="Chuyển lên"'+(i?'':' disabled')+'>↑</button><button class="chip" data-om="'+id+'" data-d="1" aria-label="Chuyển xuống"'+(i===l.length-1?' disabled':'')+'>↓</button></div>'}).join(""):'<p class="note">Chưa có sản phẩm trong nhóm này.</p>')+'</div>'+
+    '<div class="acts"><button class="chip pub" id="ox">Xong</button></div></div>';
+    if(keep)$("ol").scrollTop=keep;
+    $("of").onchange=function(){f=$("of").value;draw()};
+    $("ox").onclick=function(){d.close()};
+    [].forEach.call(d.querySelectorAll("[data-om]"),function(b){b.onclick=function(){
+      var id=b.dataset.om,m=b.dataset.d,ia=S.items.findIndex(function(x){return x.id===id}),pos=l.findIndex(function(x){return x.id===id}),it=S.items[ia];
+      if(m==="top"){var first=S.items.indexOf(l[0]);S.items.splice(ia,1);S.items.splice(first,0,it)}
+      else{var nb=l[pos+(+m)];if(!nb)return;var ib=S.items.indexOf(nb);S.items[ia]=nb;S.items[ib]=it}
+      var sc=$("ol").scrollTop;mark();draw(sc)}});
+  }
+  draw();d.showModal()}
 function openGroups(){
   var d=$("dlg");
   function draw(msg){
@@ -143,6 +160,7 @@ document.addEventListener("click",function(e){var b=e.target.closest("[data-a]")
   else if(a==="edit")openEdit(id);
   else if(a==="groups")openGroups();
   else if(a==="rules")openRules();
+  else if(a==="order")openOrder();
   else if(a==="save")save();
   else if(a==="del"){if(b.dataset.arm){S.items=S.items.filter(function(d){return d.id!==id});mark()}
     else{b.dataset.arm=1;b.textContent="Bấm lại để xóa";setTimeout(function(){delete b.dataset.arm;b.textContent="Xóa"},3000)}}
