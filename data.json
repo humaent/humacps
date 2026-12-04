@@ -19,11 +19,6 @@
       "id": "T",
       "name": "Trang phục khác",
       "h": 235
-    },
-    {
-      "id": "gmx8wvvyo",
-      "name": "Nhân vật nam",
-      "h": 340
     }
   ],
   "items": [
@@ -43,7 +38,7 @@
     },
     {
       "id": "s1",
-      "n": "Syndr Tự Tại Du Linh",
+      "n": "Syndra Tự Tại Du Linh",
       "g": [
         "L"
       ],
@@ -131,6 +126,7 @@
       "id": "s8",
       "n": "Syndra vệ binh tinh tú hàng hiệu",
       "g": [
+        "L",
         "S"
       ],
       "t": 180,
@@ -142,6 +138,7 @@
       "id": "s9",
       "n": "Sona vệ binh tinh tú",
       "g": [
+        "L",
         "S"
       ],
       "t": 180,
@@ -153,6 +150,7 @@
       "id": "s10",
       "n": "Kaisa vệ binh tinh tú",
       "g": [
+        "L",
         "S"
       ],
       "t": 160,
@@ -164,6 +162,7 @@
       "id": "s11",
       "n": "Lulu vệ binh tinh tú",
       "g": [
+        "L",
         "S"
       ],
       "t": 150,
@@ -175,6 +174,7 @@
       "id": "s12",
       "n": "Soraka vệ binh tinh tú",
       "g": [
+        "L",
         "S"
       ],
       "t": 160,
@@ -186,6 +186,7 @@
       "id": "s13",
       "n": "Jinx vệ binh tinh tú",
       "g": [
+        "L",
         "S"
       ],
       "t": 160,
