@@ -66,9 +66,9 @@ function openEdit(id){
 function openOrder(){var d=$("dlg"),f="";
   function draw(keep){
     var l=S.items.filter(function(x){return !f||gs(x).indexOf(f)>-1});
-    d.innerHTML='<div class="f"><h2>Sắp xếp sản phẩm</h2><p class="note">Đây là thứ tự hiển thị ngoài trang khi khách chưa chọn sắp xếp theo giá. Dùng ↑ ↓ để dịch từng bước, hoặc ⤒ để đưa lên đầu danh sách.</p>'+
+    d.innerHTML='<div class="f"><h2>Sắp xếp sản phẩm</h2><p class="note">Đây là thứ tự hiển thị ngoài trang khi khách chưa chọn sắp xếp theo giá. Gõ số vào ô bên trái tên rồi nhấn Enter để chuyển bộ đó tới đúng vị trí, hoặc dùng ⤒ ↑ ↓ để dịch từng bước.</p>'+
     '<label>Xem theo nhóm<select id="of"><option value="">Tất cả ('+S.items.length+')</option>'+S.groups.map(function(g){return '<option value="'+esc(g.id)+'"'+(g.id===f?' selected':'')+'>'+esc(g.name)+'</option>'}).join("")+'</select></label>'+
-    '<div class="ol" id="ol">'+(l.length?l.map(function(x,i){var id=esc(x.id);return '<div class="grow"><span class="oname">'+(i+1)+'. '+esc(x.n)+'</span><button class="chip" data-om="'+id+'" data-d="top" aria-label="Đưa lên đầu"'+(i?'':' disabled')+'>⤒</button><button class="chip" data-om="'+id+'" data-d="-1" aria-label="Chuyển lên"'+(i?'':' disabled')+'>↑</button><button class="chip" data-om="'+id+'" data-d="1" aria-label="Chuyển xuống"'+(i===l.length-1?' disabled':'')+'>↓</button></div>'}).join(""):'<p class="note">Chưa có sản phẩm trong nhóm này.</p>')+'</div>'+
+    '<div class="ol" id="ol">'+(l.length?l.map(function(x,i){var id=esc(x.id);return '<div class="grow"><input class="opos" type="number" min="1" max="'+l.length+'" value="'+(i+1)+'" data-op="'+id+'" aria-label="Vị trí"><span class="oname">'+esc(x.n)+'</span><button class="chip" data-om="'+id+'" data-d="top" aria-label="Đưa lên đầu"'+(i?'':' disabled')+'>⤒</button><button class="chip" data-om="'+id+'" data-d="-1" aria-label="Chuyển lên"'+(i?'':' disabled')+'>↑</button><button class="chip" data-om="'+id+'" data-d="1" aria-label="Chuyển xuống"'+(i===l.length-1?' disabled':'')+'>↓</button></div>'}).join(""):'<p class="note">Chưa có sản phẩm trong nhóm này.</p>')+'</div>'+
     '<div class="acts"><button class="chip pub" id="ox">Xong</button></div></div>';
     if(keep)$("ol").scrollTop=keep;
     $("of").onchange=function(){f=$("of").value;draw()};
@@ -78,6 +78,14 @@ function openOrder(){var d=$("dlg"),f="";
       if(m==="top"){var first=S.items.indexOf(l[0]);S.items.splice(ia,1);S.items.splice(first,0,it)}
       else{var nb=l[pos+(+m)];if(!nb)return;var ib=S.items.indexOf(nb);S.items[ia]=nb;S.items[ib]=it}
       var sc=$("ol").scrollTop;mark();draw(sc)}});
+    [].forEach.call(d.querySelectorAll("[data-op]"),function(inp){
+      inp.onkeydown=function(e){if(e.key==="Enter")inp.blur()};
+      inp.onchange=function(){var id=inp.dataset.op,n=Math.round(+inp.value)||1;n=Math.max(1,Math.min(l.length,n));
+        var cur=l.findIndex(function(x){return x.id===id});if(n-1===cur){inp.value=cur+1;return}
+        var it=S.items.filter(function(x){return x.id===id})[0],l2=l.filter(function(x){return x.id!==id});
+        S.items.splice(S.items.indexOf(it),1);
+        var at=n-1>=l2.length?S.items.indexOf(l2[l2.length-1])+1:S.items.indexOf(l2[n-1]);
+        S.items.splice(at,0,it);var sc=$("ol").scrollTop;mark();draw(sc)}});
   }
   draw();d.showModal()}
 function openGroups(){
