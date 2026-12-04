@@ -103,7 +103,7 @@ document.addEventListener("click",function(e){var b=e.target.closest("[data-a]")
   else if(a==="add"){S.groups.length?openEdit():openGroups()}
   else if(a==="edit")openEdit(id);
   else if(a==="groups")openGroups();
-  else if(a==="rules"){$("rules").open=true;openRules()}
+  else if(a==="rules")openRules();
   else if(a==="del"){if(b.dataset.arm){S.items=S.items.filter(function(d){return d.id!==id});mark()}
     else{b.dataset.arm=1;b.textContent="Bấm lại để xóa";setTimeout(function(){delete b.dataset.arm;b.textContent="Xóa"},3000)}}
 });
@@ -113,4 +113,4 @@ $("chips").onclick=function(e){var b=e.target.closest(".chip");if(!b)return;cat=
 $("q").oninput=render;$("sort").onchange=render;
 fetch("data.json",{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){S=j;chips();render();rules()}).catch(function(){$("grid").innerHTML='<p class="empty">Không tải được data.json. Hãy mở trang qua GitHub Pages hoặc một máy chủ web, không mở trực tiếp file.</p>'});
 try{logged=sessionStorage.getItem("hm")==="1"}catch(x){}bar();
-var rl=document.querySelector('a[href="#rules"]');if(rl)rl.onclick=function(){$("rules").open=true};
+var rd=$("rulesDlg");$("rulesBtn").onclick=function(){rd.showModal()};$("rx2").onclick=function(){rd.close()};rd.onclick=function(e){if(e.target===rd)rd.close()};
