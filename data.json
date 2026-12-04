@@ -212,7 +212,7 @@
     },
     {
       "id": "s12",
-      "n": "Soraka vệ binh tinh tú",
+      "n": "Soraka Vệ Binh Tinh Tú",
       "g": [
         "L",
         "S"
@@ -220,11 +220,14 @@
       "t": 160,
       "s": 400,
       "f": 500,
-      "img": ""
+      "img": "images/s12-mx8ygh1y.jpg",
+      "fx": 71.4,
+      "fy": 0,
+      "z": 1.2
     },
     {
       "id": "s13",
-      "n": "Jinx vệ binh tinh tú",
+      "n": "Jinx Soraka Vệ Binh Tinh Tú",
       "g": [
         "L",
         "S"
@@ -232,7 +235,10 @@
       "t": 160,
       "s": 400,
       "f": 500,
-      "img": ""
+      "img": "images/s13-mx8ygzdo.jpg",
+      "fx": 57.8,
+      "fy": 27.4,
+      "z": 1.2
     },
     {
       "id": "s14",
@@ -243,7 +249,10 @@
       "t": 150,
       "s": 350,
       "f": 450,
-      "img": ""
+      "img": "images/s14-mx8yhmxp.jpg",
+      "fx": 49.1,
+      "fy": 12.3,
+      "z": 1.5
     },
     {
       "id": "s15",
@@ -254,7 +263,10 @@
       "t": 150,
       "s": 350,
       "f": 450,
-      "img": ""
+      "img": "images/s15-mx8yi5x2.jpg",
+      "fx": 49.4,
+      "fy": 21.1,
+      "z": 1.25
     },
     {
       "id": "s16",
@@ -265,7 +277,10 @@
       "t": 160,
       "s": 400,
       "f": 500,
-      "img": ""
+      "img": "images/s16-mx8yiq6n.jpg",
+      "fx": 62.4,
+      "fy": 5.5,
+      "z": 1.2
     },
     {
       "id": "s17",
