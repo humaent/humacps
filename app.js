@@ -2,7 +2,7 @@ var $=function(i){return document.getElementById(i)};
 function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
 var S={groups:[],items:[],rules:{hours:[],cols:["",""],rows:[],notes:[]}};
 var cat="",logged=false,canEdit=true,editing=false,dirty=false,art=null,assets=true,SESS={},PEND={},GH={owner:"humaent",repo:"humacps"},loaded=false;
-var SIZES=["XS","S","M","L","XL","XXL"],FREE="Free size";
+var SIZES=["XS","S","M","L","XL","XXL"];
 function szs(d){return Array.isArray(d.sz)?d.sz:[]}
 function szText(d){var a=szs(d);if(a.indexOf(FREE)>-1)return FREE;
   var ix=a.map(function(x){return SIZES.indexOf(x)}).filter(function(i){return i>-1}).sort(function(p,q){return p-q}),out=[],i=0;
