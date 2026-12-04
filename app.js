@@ -66,9 +66,10 @@ function openEdit(id){
 function openGroups(){
   var d=$("dlg");
   function draw(msg){
-    d.innerHTML='<div class="f"><h2>Nhóm nhân vật</h2>'+S.groups.map(function(g,i){return '<div class="grow"><input data-i="'+i+'" value="'+esc(g.name)+'" aria-label="Tên nhóm"><button class="chip" data-gd="'+i+'">Xóa</button></div>'}).join("")+
+    d.innerHTML='<div class="f"><h2>Nhóm nhân vật</h2>'+S.groups.map(function(g,i){return '<div class="grow"><input data-i="'+i+'" value="'+esc(g.name)+'" aria-label="Tên nhóm"><button class="chip" data-gm="'+i+'" data-d="-1" aria-label="Chuyển lên"'+(i?'':' disabled')+'>↑</button><button class="chip" data-gm="'+i+'" data-d="1" aria-label="Chuyển xuống"'+(i===S.groups.length-1?' disabled':'')+'>↓</button><button class="chip" data-gd="'+i+'">Xóa</button></div>'}).join("")+
     '<div class="grow"><input id="ng" placeholder="Tên nhóm mới"><button class="chip" id="nga">Thêm nhóm</button></div><p class="note">'+esc(msg||"")+'</p><div class="acts"><button class="chip pub" id="gx">Xong</button></div></div>';
     [].forEach.call(d.querySelectorAll("input[data-i]"),function(inp){inp.oninput=function(){S.groups[+inp.dataset.i].name=inp.value;mark()}});
+    [].forEach.call(d.querySelectorAll("[data-gm]"),function(b){b.onclick=function(){var i=+b.dataset.gm,j=i+(+b.dataset.d);if(j<0||j>=S.groups.length)return;var t=S.groups[i];S.groups[i]=S.groups[j];S.groups[j]=t;mark();draw()}});
     [].forEach.call(d.querySelectorAll("[data-gd]"),function(b){b.onclick=function(){var g=S.groups[+b.dataset.gd],n=S.items.filter(function(x){return gs(x).indexOf(g.id)>-1}).length;
       if(n){draw("Nhóm này còn "+n+" sản phẩm. Hãy chuyển các sản phẩm sang nhóm khác trước khi xóa.");return}
       S.groups.splice(+b.dataset.gd,1);if(cat===g.id)cat="";mark();draw()}});
