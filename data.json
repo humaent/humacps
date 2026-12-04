@@ -45,7 +45,10 @@
       "img": "images/s0-mx8vnnag.jpg",
       "fx": 91.3,
       "fy": 56.8,
-      "z": 1
+      "z": 1,
+      "sz": [
+        "L"
+      ]
     },
     {
       "id": "s1",
@@ -60,7 +63,10 @@
       "img": "images/s1-mx8vodvi.jpg",
       "fx": 72.6,
       "fy": 51.7,
-      "z": 1
+      "z": 1,
+      "sz": [
+        "S"
+      ]
     },
     {
       "id": "s2",
@@ -75,7 +81,11 @@
       "img": "images/s2-mx8vp20q.jpg",
       "fx": 50,
       "fy": 50,
-      "z": 1
+      "z": 1,
+      "sz": [
+        "S",
+        "M"
+      ]
     },
     {
       "id": "s3",
@@ -90,7 +100,10 @@
       "img": "images/s3-mx8vpzr9.jpg",
       "fx": 50,
       "fy": 50,
-      "z": 1
+      "z": 1,
+      "sz": [
+        "S"
+      ]
     },
     {
       "id": "s4",
@@ -106,11 +119,14 @@
       "img": "images/s4-mx8y9mur.jpg",
       "fx": 22.7,
       "fy": 56.8,
-      "z": 1
+      "z": 1,
+      "sz": [
+        "L"
+      ]
     },
     {
       "id": "s5",
-      "n": "Missfortune Battle Bunny",
+      "n": "Miss Fortune Battle Bunny",
       "g": [
         "L"
       ],
@@ -120,11 +136,15 @@
       "img": "images/s5-mx8yacc5.jpg",
       "fx": 67.7,
       "fy": 15.3,
-      "z": 1.3
+      "z": 1.3,
+      "sz": [
+        "M",
+        "L"
+      ]
     },
     {
       "id": "s6",
-      "n": "Missfortune Giả Lập",
+      "n": "Miss Fortune Giả Lập",
       "g": [
         "L"
       ],
@@ -134,11 +154,14 @@
       "img": "images/s6-mx8yb33p.jpg",
       "fx": 81.9,
       "fy": 36,
-      "z": 1.1
+      "z": 1.1,
+      "sz": [
+        "S"
+      ]
     },
     {
       "id": "s7",
-      "n": "Missfortune Bội Ước Hàng Hiệu",
+      "n": "Miss Fortune Bội Ước Hàng Hiệu",
       "g": [
         "L"
       ],
@@ -148,7 +171,10 @@
       "img": "images/s7-mx8ycdxc.jpg",
       "fx": 62.1,
       "fy": 0,
-      "z": 1.1
+      "z": 1.1,
+      "sz": [
+        "S"
+      ]
     },
     {
       "id": "s8",
