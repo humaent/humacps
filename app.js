@@ -2,21 +2,22 @@ var $=function(i){return document.getElementById(i)};
 function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
 var S={groups:[],items:[],rules:{hours:[],cols:["",""],rows:[],notes:[]}};
 var cat="",logged=false,canEdit=true,editing=false,dirty=false,art=null,assets=true,SESS={},PEND={},GH={owner:"humaent",repo:"humacps"},loaded=false;
+function gs(d){return Array.isArray(d.g)?d.g:(d.g?[d.g]:[])}
 function grp(id){return S.groups.filter(function(g){return g.id===id})[0]||{name:"Khác",h:230}}
 function safeImg(u){return /^(images\/|https:\/\/)/.test(u||"")?u:""}
 function pr(v){return v?v+"k":"Chưa có"}
 function nv(v,def){return v==null||isNaN(+v)?def:+v}
 function pos(d){var x=nv(d.fx,50),y=nv(d.fy,50),z=nv(d.z,1);return "object-position:"+x+"% "+y+"%;transform-origin:"+x+"% "+y+"%;transform:scale("+z+")"}
-function tile(d){var g=grp(d.g),im=safeImg(d.img);
-  return '<div class="tile" style="background:linear-gradient(135deg,hsl('+g.h+' 55% 36%),hsl('+g.h+' 60% 14%))">'+(im?'<img src="'+esc(SESS[im]||im)+'" alt="'+esc(d.n)+'" loading="lazy" style="'+pos(d)+'">':'')+'<span>'+esc(g.name)+'</span></div>'}
+function tile(d){var gl=gs(d),g=grp(gl[0]),im=safeImg(d.img);
+  return '<div class="tile" style="background:linear-gradient(135deg,hsl('+g.h+' 55% 36%),hsl('+g.h+' 60% 14%))">'+(im?'<img src="'+esc(SESS[im]||im)+'" alt="'+esc(d.n)+'" loading="lazy" style="'+pos(d)+'">':'')+gl.map(function(i){return '<span>'+esc(grp(i).name)+'</span>'}).join("")+'</div>'}
 function chips(){
   var all=[{id:"",name:"Tất cả"}].concat(S.groups);
-  $("chips").innerHTML=all.map(function(g){var n=S.items.filter(function(d){return !g.id||d.g===g.id}).length;
+  $("chips").innerHTML=all.map(function(g){var n=S.items.filter(function(d){return !g.id||gs(d).indexOf(g.id)>-1}).length;
     return '<button class="chip" data-g="'+esc(g.id)+'" aria-pressed="'+(g.id===cat)+'">'+esc(g.name)+' ('+n+')</button>'}).join("");
 }
 function render(){
   var q=$("q").value.trim().toLowerCase(),k=$("sort").value;
-  var l=S.items.filter(function(d){return (!cat||d.g===cat)&&d.n.toLowerCase().indexOf(q)>-1});
+  var l=S.items.filter(function(d){return (!cat||gs(d).indexOf(cat)>-1)&&d.n.toLowerCase().indexOf(q)>-1});
   if(k)l=l.slice().sort(function(a,b){return (a[k]||1e9)-(b[k]||1e9)});
   $("grid").innerHTML=l.length?l.map(function(d){
     return '<article class="card">'+tile(d)+'<h3>'+esc(d.n)+'</h3><div class="prices"><div><small>Test</small><b>'+pr(d.t)+'</b></div><div><small>Shoot</small><b>'+pr(d.s)+'</b></div><div><small>Fes</small><b>'+pr(d.f)+'</b></div></div>'+
@@ -32,10 +33,10 @@ function shrink(f){return createImageBitmap(f).then(function(bm){var s=Math.min(
   return new Promise(function(res,rej){c.toBlob(function(b){b?res(b):rej()},"image/jpeg",.85)})})}
 
 function openEdit(id){
-  var isNew=!id,cur=isNew?{id:"p"+Date.now().toString(36),n:"",g:S.groups[0].id,t:0,s:0,f:0,img:""}:JSON.parse(JSON.stringify(S.items.filter(function(d){return d.id===id})[0]));
+  var isNew=!id,cur=isNew?{id:"p"+Date.now().toString(36),n:"",g:[S.groups[0].id],t:0,s:0,f:0,img:""}:JSON.parse(JSON.stringify(S.items.filter(function(d){return d.id===id})[0]));
   var d=$("dlg");
   d.innerHTML='<div class="f"><h2>'+(isNew?"Thêm sản phẩm":"Sửa sản phẩm")+'</h2><label>Tên nhân vật / bộ đồ<input id="fn" value="'+esc(cur.n)+'"></label>'+
-  '<label>Nhóm<select id="fg">'+S.groups.map(function(g){return '<option value="'+esc(g.id)+'"'+(g.id===cur.g?' selected':'')+'>'+esc(g.name)+'</option>'}).join("")+'</select></label>'+
+  '<fieldset class="gs" id="gsbox"><legend>Nhóm (chọn một hoặc nhiều)</legend>'+S.groups.map(function(g){return '<label><input type="checkbox" value="'+esc(g.id)+'"'+(gs(cur).indexOf(g.id)>-1?' checked':'')+'> '+esc(g.name)+'</label>'}).join("")+'</fieldset>'+
   '<div class="row3"><label>Test (k)<input id="ft" type="number" min="0" value="'+cur.t+'"></label><label>Shoot (k)<input id="fs2" type="number" min="0" value="'+cur.s+'"></label><label>Fes (k)<input id="ff" type="number" min="0" value="'+cur.f+'"></label></div>'+
   '<p class="note">Để 0 nếu không có giá cho mục đó.</p><div id="pv"></div>'+
   (assets?'<label>Hình ảnh<input id="fi" type="file" accept="image/*"></label>':'<p class="note">Chỉ chủ sở hữu hoặc biên tập viên mới tải được ảnh.</p>')+
@@ -57,7 +58,7 @@ function openEdit(id){
     shrink(f).then(function(b){return local(b,cur.id)}).then(function(r){cur.img=r.url;cur.fx=50;cur.fy=50;cur.z=1;pv()}).catch(function(){$("pv").textContent="Không tải được ảnh, thử ảnh khác."})};
   $("fx").onclick=function(){d.close()};
   $("fsv").onclick=function(){var n=$("fn").value.trim();if(!n){$("em").textContent="Hãy nhập tên.";return}
-    cur.n=n;cur.g=$("fg").value;cur.t=Math.max(0,+$("ft").value||0);cur.s=Math.max(0,+$("fs2").value||0);cur.f=Math.max(0,+$("ff").value||0);if(cur.fx!=null){cur.fx=Math.round(cur.fx*10)/10;cur.fy=Math.round(cur.fy*10)/10}if(cur.z!=null)cur.z=Math.round(cur.z*100)/100;
+    cur.n=n;cur.g=[].map.call($("gsbox").querySelectorAll("input:checked"),function(x){return x.value});if(!cur.g.length){$("em").textContent="Chọn ít nhất một nhóm.";return}cur.t=Math.max(0,+$("ft").value||0);cur.s=Math.max(0,+$("fs2").value||0);cur.f=Math.max(0,+$("ff").value||0);if(cur.fx!=null){cur.fx=Math.round(cur.fx*10)/10;cur.fy=Math.round(cur.fy*10)/10}if(cur.z!=null)cur.z=Math.round(cur.z*100)/100;
     if(isNew)S.items.unshift(cur);else S.items=S.items.map(function(x){return x.id===cur.id?cur:x});
     d.close();mark()};
   d.showModal();
@@ -68,7 +69,7 @@ function openGroups(){
     d.innerHTML='<div class="f"><h2>Nhóm nhân vật</h2>'+S.groups.map(function(g,i){return '<div class="grow"><input data-i="'+i+'" value="'+esc(g.name)+'" aria-label="Tên nhóm"><button class="chip" data-gd="'+i+'">Xóa</button></div>'}).join("")+
     '<div class="grow"><input id="ng" placeholder="Tên nhóm mới"><button class="chip" id="nga">Thêm nhóm</button></div><p class="note">'+esc(msg||"")+'</p><div class="acts"><button class="chip pub" id="gx">Xong</button></div></div>';
     [].forEach.call(d.querySelectorAll("input[data-i]"),function(inp){inp.oninput=function(){S.groups[+inp.dataset.i].name=inp.value;mark()}});
-    [].forEach.call(d.querySelectorAll("[data-gd]"),function(b){b.onclick=function(){var g=S.groups[+b.dataset.gd],n=S.items.filter(function(x){return x.g===g.id}).length;
+    [].forEach.call(d.querySelectorAll("[data-gd]"),function(b){b.onclick=function(){var g=S.groups[+b.dataset.gd],n=S.items.filter(function(x){return gs(x).indexOf(g.id)>-1}).length;
       if(n){draw("Nhóm này còn "+n+" sản phẩm. Hãy chuyển các sản phẩm sang nhóm khác trước khi xóa.");return}
       S.groups.splice(+b.dataset.gd,1);if(cat===g.id)cat="";mark();draw()}});
     $("nga").onclick=function(){var v=$("ng").value.trim();if(!v)return;S.groups.push({id:"g"+Date.now().toString(36),name:v,h:[160,300,25,50,340][S.groups.length%5]});mark();draw()};
@@ -149,6 +150,6 @@ document.addEventListener("change",function(e){var i=e.target.closest&&e.target.
   shrink(i.files[0]).then(function(b){return local(b,id)}).then(function(r){S.items.forEach(function(d){if(d.id===id){d.img=r.url;d.fx=50;d.fy=50;d.z=1}});mark();var m2=$("msg");if(m2)m2.textContent="Đã cập nhật ảnh. Nhớ bấm Xuất bản thay đổi."}).catch(function(){var m2=$("msg");if(m2)m2.textContent="Không tải được ảnh, thử ảnh khác."})});
 $("chips").onclick=function(e){var b=e.target.closest(".chip");if(!b)return;cat=b.dataset.g;chips();render()};
 $("q").oninput=render;$("sort").onchange=render;
-fetch("data.json",{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){S=j;loaded=true;chips();render();rules()}).catch(function(){$("grid").innerHTML='<p class="empty">Không tải được data.json. Hãy mở trang qua GitHub Pages hoặc một máy chủ web, không mở trực tiếp file.</p>'});
+fetch("data.json",{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){S=j;loaded=true;S.items.forEach(function(d){d.g=gs(d)});chips();render();rules()}).catch(function(){$("grid").innerHTML='<p class="empty">Không tải được data.json. Hãy mở trang qua GitHub Pages hoặc một máy chủ web, không mở trực tiếp file.</p>'});
 try{logged=sessionStorage.getItem("hm")==="1"}catch(x){}bar();
 var rd=$("rulesDlg");$("rulesBtn").onclick=function(){rd.showModal()};$("rx2").onclick=function(){rd.close()};rd.onclick=function(e){if(e.target===rd)rd.close()};
