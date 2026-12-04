@@ -2,7 +2,7 @@ var $=function(i){return document.getElementById(i)};
 function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
 var S={groups:[],items:[],rules:{hours:[],cols:["",""],rows:[],notes:[]}};
 var cat="",logged=false,canEdit=true,editing=false,dirty=false,art=null,assets=true,SESS={},PEND={},GH={owner:"humaent",repo:"humacps"},loaded=false;
-var SIZES=["S","M","L","XL"],FREE="Free size";
+var SIZES=["S","M","L","XL","XXL"],FREE="Free size";
 function szs(d){return Array.isArray(d.sz)?d.sz:[]}
 function szText(d){var a=szs(d);if(a.indexOf(FREE)>-1)return FREE;
   var ix=a.map(function(x){return SIZES.indexOf(x)}).filter(function(i){return i>-1}).sort(function(p,q){return p-q}),out=[],i=0;
@@ -16,7 +16,7 @@ function nv(v,def){return v==null||isNaN(+v)?def:+v}
 function pos(d){var x=nv(d.fx,50),y=nv(d.fy,50),z=nv(d.z,1);return "object-position:"+x+"% "+y+"%;transform-origin:"+x+"% "+y+"%;transform:scale("+z+")"}
 function bub(d){var a=szs(d);if(!a.length)return "";
   var l=a.indexOf(FREE)>-1?[FREE]:SIZES.filter(function(z){return a.indexOf(z)>-1});if(!l.length)return "";
-  return '<div class="szw" role="img" aria-label="Size '+esc(szText(d))+'" title="Size '+esc(szText(d))+'">'+l.map(function(z){return '<i class="szb'+(z===FREE?' fr':'')+'">'+(z===FREE?'Free':esc(z))+'</i>'}).join("")+'</div>'}
+  return '<div class="szw" role="img" aria-label="Size '+esc(szText(d))+'" title="Size '+esc(szText(d))+'">'+l.map(function(z){return '<i class="szb'+(z===FREE?' fr':(z.length>2?' xx':''))+'">'+(z===FREE?'<span>Free<br>size</span>':esc(z))+'</i>'}).join("")+'</div>'}
 function tile(d){var gl=gs(d),g=grp(gl[0]),im=safeImg(d.img);
   return '<div class="tile" style="background:linear-gradient(135deg,hsl('+g.h+' 55% 36%),hsl('+g.h+' 60% 14%))">'+(im?'<img src="'+esc(SESS[im]||im)+'" alt="'+esc(d.n)+'" loading="lazy" style="'+pos(d)+'">':'')+gl.map(function(i){return '<span>'+esc(grp(i).name)+'</span>'}).join("")+bub(d)+'</div>'}
 function chips(){
@@ -26,7 +26,7 @@ function chips(){
 }
 function render(){
   var q=$("q").value.trim().toLowerCase(),k=$("sort").value,sfe=$("szf"),sf=sfe?sfe.value:"";
-  var l=S.items.filter(function(d){return (!cat||gs(d).indexOf(cat)>-1)&&d.n.toLowerCase().indexOf(q)>-1&&(!sf||szs(d).indexOf(sf)>-1||szs(d).indexOf(FREE)>-1)});
+  var l=S.items.filter(function(d){return (!cat||gs(d).indexOf(cat)>-1)&&d.n.toLowerCase().indexOf(q)>-1&&(!sf||szs(d).indexOf(sf)>-1)});
   if(k)l=l.slice().sort(function(a,b){return (a[k]||1e9)-(b[k]||1e9)});
   $("grid").innerHTML=l.length?l.map(function(d){
     return '<article class="card">'+tile(d)+'<h3>'+esc(d.n)+'</h3>'+'<div class="prices"><div><small>Test</small><b>'+pr(d.t)+'</b></div><div><small>Shoot</small><b>'+pr(d.s)+'</b></div><div><small>Fes</small><b>'+pr(d.f)+'</b></div></div>'+
@@ -187,7 +187,7 @@ document.addEventListener("change",function(e){var i=e.target.closest&&e.target.
   shrink(i.files[0]).then(function(b){return local(b,id)}).then(function(r){S.items.forEach(function(d){if(d.id===id){d.img=r.url;d.fx=50;d.fy=50;d.z=1}});mark();var m2=$("msg");if(m2)m2.textContent="Đã cập nhật ảnh. Nhớ bấm Xuất bản thay đổi."}).catch(function(){var m2=$("msg");if(m2)m2.textContent="Không tải được ảnh, thử ảnh khác."})});
 $("chips").onclick=function(e){var b=e.target.closest(".chip");if(!b)return;cat=b.dataset.g;chips();render()};
 var szf=document.createElement("select");szf.id="szf";szf.setAttribute("aria-label","Lọc theo size");
-szf.innerHTML='<option value="">Size: tất cả</option>'+SIZES.map(function(z){return '<option value="'+z+'">Size '+z+'</option>'}).join("");
+szf.innerHTML='<option value="">Size: tất cả</option>'+SIZES.concat([FREE]).map(function(z){return '<option value="'+z+'">'+(z===FREE?FREE:'Size '+z)+'</option>'}).join("");
 $("sort").parentNode.insertBefore(szf,$("sort"));szf.onchange=render;
 $("q").oninput=render;$("sort").onchange=render;
 fetch("data.json",{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){S=j;loaded=true;S.items.forEach(function(d){d.g=gs(d)});chips();render();rules()}).catch(function(){$("grid").innerHTML='<p class="empty">Không tải được data.json. Hãy mở trang qua GitHub Pages hoặc một máy chủ web, không mở trực tiếp file.</p>'});
