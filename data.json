@@ -1,0 +1,457 @@
+{
+  "groups": [
+    {
+      "id": "L",
+      "name": "Liên Minh Huyền Thoại",
+      "h": 222
+    },
+    {
+      "id": "S",
+      "name": "Vệ Binh Tinh Tú",
+      "h": 258
+    },
+    {
+      "id": "A",
+      "name": "NieR và Anime",
+      "h": 195
+    },
+    {
+      "id": "T",
+      "name": "Trang phục thường",
+      "h": 235
+    }
+  ],
+  "items": [
+    {
+      "id": "s0",
+      "n": "Ahri chiêu hồn thiên hồ",
+      "g": "L",
+      "t": 180,
+      "s": 450,
+      "f": 550,
+      "img": ""
+    },
+    {
+      "id": "s1",
+      "n": "Syndra tự tại du linh",
+      "g": "L",
+      "t": 160,
+      "s": 400,
+      "f": 500,
+      "img": ""
+    },
+    {
+      "id": "s2",
+      "n": "Kindred Lang Dương Vô Thường",
+      "g": "L",
+      "t": 160,
+      "s": 400,
+      "f": 500,
+      "img": ""
+    },
+    {
+      "id": "s3",
+      "n": "Vayne Tuyệt Vọng Chi Tiễn",
+      "g": "L",
+      "t": 160,
+      "s": 400,
+      "f": 500,
+      "img": ""
+    },
+    {
+      "id": "s4",
+      "n": "Yone Tà Ảnh Song Kiếm",
+      "g": "L",
+      "t": 250,
+      "s": 650,
+      "f": 700,
+      "img": ""
+    },
+    {
+      "id": "s5",
+      "n": "Missfortune battle bunny",
+      "g": "L",
+      "t": 160,
+      "s": 400,
+      "f": 500,
+      "img": ""
+    },
+    {
+      "id": "s6",
+      "n": "Missfortune giả lập",
+      "g": "L",
+      "t": 130,
+      "s": 300,
+      "f": 400,
+      "img": ""
+    },
+    {
+      "id": "s7",
+      "n": "Missfortune bội ước hàng hiệu",
+      "g": "L",
+      "t": 160,
+      "s": 400,
+      "f": 500,
+      "img": ""
+    },
+    {
+      "id": "s8",
+      "n": "Syndra vệ binh tinh tú hàng hiệu",
+      "g": "S",
+      "t": 180,
+      "s": 450,
+      "f": 550,
+      "img": ""
+    },
+    {
+      "id": "s9",
+      "n": "Sona vệ binh tinh tú",
+      "g": "S",
+      "t": 180,
+      "s": 450,
+      "f": 550,
+      "img": ""
+    },
+    {
+      "id": "s10",
+      "n": "Kaisa vệ binh tinh tú",
+      "g": "S",
+      "t": 160,
+      "s": 400,
+      "f": 500,
+      "img": ""
+    },
+    {
+      "id": "s11",
+      "n": "Lulu vệ binh tinh tú",
+      "g": "S",
+      "t": 150,
+      "s": 400,
+      "f": 450,
+      "img": ""
+    },
+    {
+      "id": "s12",
+      "n": "Soraka vệ binh tinh tú",
+      "g": "S",
+      "t": 160,
+      "s": 400,
+      "f": 500,
+      "img": ""
+    },
+    {
+      "id": "s13",
+      "n": "Jinx vệ binh tinh tú",
+      "g": "S",
+      "t": 160,
+      "s": 400,
+      "f": 500,
+      "img": ""
+    },
+    {
+      "id": "s14",
+      "n": "Kaisa KDA Pop Stars",
+      "g": "L",
+      "t": 150,
+      "s": 350,
+      "f": 450,
+      "img": ""
+    },
+    {
+      "id": "s15",
+      "n": "Annie Tiệm Trà Ngọt Ngào",
+      "g": "L",
+      "t": 150,
+      "s": 350,
+      "f": 450,
+      "img": ""
+    },
+    {
+      "id": "s16",
+      "n": "Aurora",
+      "g": "L",
+      "t": 160,
+      "s": 400,
+      "f": 500,
+      "img": ""
+    },
+    {
+      "id": "s17",
+      "n": "Katarina",
+      "g": "L",
+      "t": 160,
+      "s": 400,
+      "f": 500,
+      "img": ""
+    },
+    {
+      "id": "s18",
+      "n": "Caitlyn",
+      "g": "L",
+      "t": 160,
+      "s": 400,
+      "f": 500,
+      "img": ""
+    },
+    {
+      "id": "s19",
+      "n": "Yunara",
+      "g": "L",
+      "t": 160,
+      "s": 400,
+      "f": 500,
+      "img": ""
+    },
+    {
+      "id": "s20",
+      "n": "Talon",
+      "g": "L",
+      "t": 200,
+      "s": 450,
+      "f": 550,
+      "img": ""
+    },
+    {
+      "id": "s21",
+      "n": "Yone trắng",
+      "g": "L",
+      "t": 200,
+      "s": 500,
+      "f": 600,
+      "img": ""
+    },
+    {
+      "id": "s22",
+      "n": "Yone",
+      "g": "L",
+      "t": 200,
+      "s": 500,
+      "f": 600,
+      "img": ""
+    },
+    {
+      "id": "s23",
+      "n": "Sylas",
+      "g": "L",
+      "t": 160,
+      "s": 400,
+      "f": 500,
+      "img": ""
+    },
+    {
+      "id": "s24",
+      "n": "Draven",
+      "g": "L",
+      "t": 200,
+      "s": 500,
+      "f": 600,
+      "img": ""
+    },
+    {
+      "id": "s25",
+      "n": "Darius",
+      "g": "L",
+      "t": 500,
+      "s": 800,
+      "f": 900,
+      "img": ""
+    },
+    {
+      "id": "s26",
+      "n": "Darius Lang Vương",
+      "g": "L",
+      "t": 600,
+      "s": 1000,
+      "f": 1200,
+      "img": ""
+    },
+    {
+      "id": "s27",
+      "n": "Garen Sư Vương",
+      "g": "L",
+      "t": 600,
+      "s": 1000,
+      "f": 1200,
+      "img": ""
+    },
+    {
+      "id": "s28",
+      "n": "Viego",
+      "g": "L",
+      "t": 250,
+      "s": 650,
+      "f": 700,
+      "img": ""
+    },
+    {
+      "id": "s29",
+      "n": "Zeri",
+      "g": "L",
+      "t": 160,
+      "s": 400,
+      "f": 500,
+      "img": ""
+    },
+    {
+      "id": "s30",
+      "n": "Alune Heartsteel",
+      "g": "L",
+      "t": 150,
+      "s": 350,
+      "f": 450,
+      "img": ""
+    },
+    {
+      "id": "s31",
+      "n": "Renata Glasc",
+      "g": "L",
+      "t": 200,
+      "s": 500,
+      "f": 600,
+      "img": ""
+    },
+    {
+      "id": "s32",
+      "n": "9S Nier",
+      "g": "A",
+      "t": 140,
+      "s": 250,
+      "f": 350,
+      "img": ""
+    },
+    {
+      "id": "s33",
+      "n": "2B Nier",
+      "g": "A",
+      "t": 140,
+      "s": 300,
+      "f": 400,
+      "img": ""
+    },
+    {
+      "id": "s34",
+      "n": "Anya",
+      "g": "A",
+      "t": 80,
+      "s": 120,
+      "f": 150,
+      "img": ""
+    },
+    {
+      "id": "s35",
+      "n": "Miku Racing 2022",
+      "g": "A",
+      "t": 150,
+      "s": 300,
+      "f": 350,
+      "img": ""
+    },
+    {
+      "id": "s36",
+      "n": "Vô diện",
+      "g": "A",
+      "t": 50,
+      "s": 70,
+      "f": 100,
+      "img": ""
+    },
+    {
+      "id": "s37",
+      "n": "Maid ngắn",
+      "g": "T",
+      "t": 50,
+      "s": 70,
+      "f": 100,
+      "img": ""
+    },
+    {
+      "id": "s38",
+      "n": "Maid hồng",
+      "g": "T",
+      "t": 50,
+      "s": 70,
+      "f": 100,
+      "img": ""
+    },
+    {
+      "id": "s39",
+      "n": "Maid dài",
+      "g": "T",
+      "t": 50,
+      "s": 70,
+      "f": 100,
+      "img": ""
+    },
+    {
+      "id": "s40",
+      "n": "Hán phục",
+      "g": "T",
+      "t": 60,
+      "s": 90,
+      "f": 120,
+      "img": ""
+    },
+    {
+      "id": "s41",
+      "n": "Noel",
+      "g": "T",
+      "t": 50,
+      "s": 70,
+      "f": 70,
+      "img": ""
+    },
+    {
+      "id": "s42",
+      "n": "Tu nữ",
+      "g": "T",
+      "t": 60,
+      "s": 80,
+      "f": 0,
+      "img": ""
+    }
+  ],
+  "rules": {
+    "hours": [
+      "Thứ 2 - thứ 7: 18h-22h",
+      "Chủ nhật: 13h-22h"
+    ],
+    "cols": [
+      "Khu vực HN",
+      "Khu vực khác"
+    ],
+    "rows": [
+      {
+        "k": "Cọc slot",
+        "a": "100k",
+        "b": ""
+      },
+      {
+        "k": "Cọc đồ",
+        "a": "500k + cccd bản cứng",
+        "b": "85% giá trị đồ"
+      },
+      {
+        "k": "Thời gian giữ đồ",
+        "a": "Tối ngày thứ 1 -> tối ngày thứ 3\nNếu giữ thêm tính 50k/ngày + đền slot sau",
+        "b": "Đồ sẽ được gửi đi trước 1 tuần tính từ ngày khách chốt test/shoot/fes, khách sẽ gửi trả lại đồ vào ngày hôm sau test/shoot/fes\nNếu giữ thêm tính 50k/ngày + đền slot sau"
+      },
+      {
+        "k": "Quy định về đồ",
+        "a": "Check kỹ đồ và báo lỗi lại cho chủ shop trước khi ký biên bản bàn giao, mọi lỗi tìm thấy sau khi bàn giao bên thuê chịu trách nhiệm 100%, không tự ý sửa đồ và wig khi chưa báo lại và có sự cho phép của chủ shop",
+        "b": "Có video unbox khi nhận đồ và đóng đồ gửi trả, quay kỹ từng đồ và tình trạng đồ để báo lại chủ shop, nếu không có clip khách sẽ chịu 100% tổn thất khi có phát sinh hỏng - mất đồ, không tự ý sửa đồ và wig khi chưa báo lại và có sự cho phép của chủ shop"
+      },
+      {
+        "k": "Phụ thu",
+        "a": "Giặt đồ: 20k\nWig rối: 50k-50% giá trị style lại",
+        "b": ""
+      }
+    ],
+    "notes": [
+      "Khi phát hiện hỏng, mất đồ vui lòng liên hệ trực tiếp lại cho shop để có hướng giải quyết, tùy vào tình trạng shop sẽ báo lại chi phí sửa chữa, làm lại hoặc order lại đồ",
+      "Không hoàn lại cọc với bất kỳ trường hợp hủy nào trừ trường hợp Fes hủy, hủy slot trước ngày đã đặt slot 1 tuần sẽ mất cọc slot, dưới 1 tuần đền bù 70% giá trị thuê",
+      "Không dùng đồ vào các mục đích 18+ cá nhân",
+      "Mỗi lần thuê sẽ chỉ mặc đồ 1 lần và 1 người mặc duy nhất, nếu phát hiện sẽ phụ thu x2 tiền thuê",
+      "Không thuê đồ test để đi fes - shoot, nếu phát hiện sẽ phụ thu x2 tiền fes - shoot"
+    ]
+  }
+}
