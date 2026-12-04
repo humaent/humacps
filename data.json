@@ -1,6 +1,16 @@
 {
   "groups": [
     {
+      "id": "gmx97l7by",
+      "name": "Đồ nữ",
+      "h": 300
+    },
+    {
+      "id": "gmx8x8mcm",
+      "name": "Đồ nam",
+      "h": 340
+    },
+    {
       "id": "L",
       "name": "Liên Minh Huyền Thoại",
       "h": 222
@@ -21,11 +31,6 @@
       "h": 195
     },
     {
-      "id": "gmx8x8mcm",
-      "name": "Đồ nam",
-      "h": 340
-    },
-    {
       "id": "T",
       "name": "Trang phục khác",
       "h": 235
@@ -36,6 +41,7 @@
       "id": "s0",
       "n": "Ahri Chiêu Hồn Thiên Hồ",
       "g": [
+        "gmx97l7by",
         "L",
         "gmx8x9elt"
       ],
@@ -54,6 +60,7 @@
       "id": "s1",
       "n": "Syndra Tự Tại Du Linh",
       "g": [
+        "gmx97l7by",
         "L",
         "gmx8x9elt"
       ],
@@ -72,6 +79,7 @@
       "id": "s2",
       "n": "Kindred Lang Dương Vô Thường",
       "g": [
+        "gmx97l7by",
         "L",
         "gmx8x9elt"
       ],
@@ -91,6 +99,7 @@
       "id": "s3",
       "n": "Vayne Tuyệt Vọng Chi Tiễn",
       "g": [
+        "gmx97l7by",
         "L",
         "gmx8x9elt"
       ],
@@ -109,9 +118,9 @@
       "id": "s4",
       "n": "Yone Tà Ảnh Song Kiếm",
       "g": [
+        "gmx8x8mcm",
         "L",
-        "gmx8x9elt",
-        "gmx8x8mcm"
+        "gmx8x9elt"
       ],
       "t": 250,
       "s": 650,
@@ -128,6 +137,7 @@
       "id": "s5",
       "n": "Miss Fortune Battle Bunny",
       "g": [
+        "gmx97l7by",
         "L"
       ],
       "t": 160,
@@ -146,6 +156,7 @@
       "id": "s6",
       "n": "Miss Fortune Giả Lập",
       "g": [
+        "gmx97l7by",
         "L"
       ],
       "t": 130,
@@ -163,6 +174,7 @@
       "id": "s7",
       "n": "Miss Fortune Bội Ước Hàng Hiệu",
       "g": [
+        "gmx97l7by",
         "L"
       ],
       "t": 160,
@@ -180,6 +192,7 @@
       "id": "s8",
       "n": "Syndra Vệ Binh Tinh Tú Hàng Hiệu",
       "g": [
+        "gmx97l7by",
         "L",
         "S"
       ],
@@ -199,6 +212,7 @@
       "id": "s9",
       "n": "Sona Vệ Binh Tinh Tú",
       "g": [
+        "gmx97l7by",
         "L",
         "S"
       ],
@@ -217,6 +231,7 @@
       "id": "s10",
       "n": "Kaisa Vệ Binh Tinh Tú",
       "g": [
+        "gmx97l7by",
         "L",
         "S"
       ],
@@ -235,6 +250,7 @@
       "id": "s11",
       "n": "Lulu Vệ Binh Tinh Tú",
       "g": [
+        "gmx97l7by",
         "L",
         "S"
       ],
@@ -253,6 +269,7 @@
       "id": "s12",
       "n": "Soraka Vệ Binh Tinh Tú",
       "g": [
+        "gmx97l7by",
         "L",
         "S"
       ],
@@ -271,6 +288,7 @@
       "id": "s13",
       "n": "Jinx Soraka Vệ Binh Tinh Tú",
       "g": [
+        "gmx97l7by",
         "L",
         "S"
       ],
@@ -289,6 +307,7 @@
       "id": "s14",
       "n": "Kaisa KDA Pop Stars",
       "g": [
+        "gmx97l7by",
         "L"
       ],
       "t": 150,
@@ -306,6 +325,7 @@
       "id": "s15",
       "n": "Annie Tiệm Trà Ngọt Ngào",
       "g": [
+        "gmx97l7by",
         "L"
       ],
       "t": 150,
@@ -323,6 +343,7 @@
       "id": "s16",
       "n": "Aurora",
       "g": [
+        "gmx97l7by",
         "L"
       ],
       "t": 160,
@@ -340,6 +361,7 @@
       "id": "s17",
       "n": "Katarina",
       "g": [
+        "gmx97l7by",
         "L"
       ],
       "t": 160,
@@ -358,6 +380,7 @@
       "id": "s18",
       "n": "Caitlyn",
       "g": [
+        "gmx97l7by",
         "L"
       ],
       "t": 160,
@@ -375,6 +398,7 @@
       "id": "s19",
       "n": "Yunara",
       "g": [
+        "gmx97l7by",
         "L"
       ],
       "t": 160,
@@ -393,8 +417,8 @@
       "id": "s20",
       "n": "Talon",
       "g": [
-        "L",
-        "gmx8x8mcm"
+        "gmx8x8mcm",
+        "L"
       ],
       "t": 200,
       "s": 450,
@@ -411,8 +435,8 @@
       "id": "s21",
       "n": "Yone Trắng",
       "g": [
-        "L",
-        "gmx8x8mcm"
+        "gmx8x8mcm",
+        "L"
       ],
       "t": 200,
       "s": 500,
@@ -429,8 +453,8 @@
       "id": "s22",
       "n": "Yone",
       "g": [
-        "L",
-        "gmx8x8mcm"
+        "gmx8x8mcm",
+        "L"
       ],
       "t": 200,
       "s": 500,
@@ -448,8 +472,8 @@
       "id": "s23",
       "n": "Sylas",
       "g": [
-        "L",
-        "gmx8x8mcm"
+        "gmx8x8mcm",
+        "L"
       ],
       "t": 160,
       "s": 400,
@@ -542,8 +566,8 @@
       "id": "s28",
       "n": "Viego",
       "g": [
-        "L",
-        "gmx8x8mcm"
+        "gmx8x8mcm",
+        "L"
       ],
       "t": 250,
       "s": 650,
@@ -560,6 +584,7 @@
       "id": "s29",
       "n": "Zeri",
       "g": [
+        "gmx97l7by",
         "L"
       ],
       "t": 160,
@@ -577,6 +602,7 @@
       "id": "s30",
       "n": "Alune Heartsteel",
       "g": [
+        "gmx97l7by",
         "L"
       ],
       "t": 150,
@@ -594,6 +620,7 @@
       "id": "s31",
       "n": "Renata Glasc",
       "g": [
+        "gmx97l7by",
         "L"
       ],
       "t": 200,
@@ -611,6 +638,7 @@
       "id": "pmx8z32a9",
       "n": "Xayah MV",
       "g": [
+        "gmx97l7by",
         "L",
         "T"
       ],
@@ -629,8 +657,8 @@
       "id": "pmx8z3ltf",
       "n": "Rakan MV",
       "g": [
-        "L",
         "gmx8x8mcm",
+        "L",
         "T"
       ],
       "t": 0,
@@ -648,6 +676,7 @@
       "id": "s32",
       "n": "9S Nier",
       "g": [
+        "gmx97l7by",
         "A"
       ],
       "t": 140,
@@ -665,6 +694,7 @@
       "id": "s33",
       "n": "2B Nier",
       "g": [
+        "gmx97l7by",
         "A"
       ],
       "t": 140,
@@ -682,6 +712,8 @@
       "id": "s36",
       "n": "Vô diện",
       "g": [
+        "gmx97l7by",
+        "gmx8x8mcm",
         "A"
       ],
       "t": 50,
