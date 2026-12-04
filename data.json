@@ -11,14 +11,14 @@
       "h": 258
     },
     {
+      "id": "gmx8x9elt",
+      "name": "Hoa linh lục địa",
+      "h": 160
+    },
+    {
       "id": "A",
       "name": "Anime/Game",
       "h": 195
-    },
-    {
-      "id": "T",
-      "name": "Trang phục khác",
-      "h": 235
     },
     {
       "id": "gmx8x8mcm",
@@ -26,9 +26,9 @@
       "h": 340
     },
     {
-      "id": "gmx8x9elt",
-      "name": "Hoa linh lục địa",
-      "h": 160
+      "id": "T",
+      "name": "Trang phục khác",
+      "h": 235
     }
   ],
   "items": [
