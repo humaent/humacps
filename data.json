@@ -777,11 +777,11 @@
     "theme": "trungthu",
     "density": 2,
     "greeting": "",
-    "showGreeting": false,
+    "showGreeting": true,
     "schedule": [
       {
         "t": "noel",
-        "from": "2026-12-10",
+        "from": "2026-12-01",
         "to": "2026-12-26"
       },
       {
@@ -791,7 +791,7 @@
       },
       {
         "t": "tetTa",
-        "from": "2027-01-23",
+        "from": "2027-01-20",
         "to": "2027-02-13"
       },
       {
