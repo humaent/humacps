@@ -771,5 +771,49 @@
       "Mỗi lần thuê sẽ chỉ mặc đồ 1 lần và 1 người mặc duy nhất, nếu phát hiện sẽ phụ thu x2 tiền thuê",
       "Không thuê đồ test để đi fes - shoot, nếu phát hiện sẽ phụ thu x2 tiền fes - shoot"
     ]
+  },
+  "fx": {
+    "mode": "auto",
+    "theme": "trungthu",
+    "density": 2,
+    "greeting": "",
+    "showGreeting": false,
+    "schedule": [
+      {
+        "t": "noel",
+        "from": "2026-12-10",
+        "to": "2026-12-26"
+      },
+      {
+        "t": "tetTay",
+        "from": "2026-12-27",
+        "to": "2027-01-03"
+      },
+      {
+        "t": "tetTa",
+        "from": "2027-01-23",
+        "to": "2027-02-13"
+      },
+      {
+        "t": "valentine",
+        "from": "2027-02-14",
+        "to": "2027-02-14"
+      },
+      {
+        "t": "phunu",
+        "from": "2027-03-06",
+        "to": "2027-03-08"
+      },
+      {
+        "t": "phunu",
+        "from": "2027-10-18",
+        "to": "2027-10-20"
+      },
+      {
+        "t": "halloween",
+        "from": "2027-10-24",
+        "to": "2027-10-31"
+      }
+    ]
   }
 }
