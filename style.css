@@ -92,3 +92,28 @@ fieldset{border:1.5px solid var(--line);border-radius:10px;margin:12px 0;padding
 .szb.fr{width:34px;height:34px;font-size:8.5px;text-align:center}
 .szb.fr span{display:block;line-height:1.05}
 .szb.xx{font-size:8.5px}
+/* ===== Hiệu ứng lễ hội ===== */
+#fxc{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:3}
+#fxd{position:fixed;inset:0;pointer-events:none;z-index:4}
+.fxg{display:none}
+#fxg{width:max-content;max-width:calc(100% - 32px);margin:14px auto 0;padding:4px 20px;text-align:center;font:700 17px "Baloo 2",sans-serif;border:1.5px solid var(--fx,var(--line));border-radius:999px;background:var(--panel);box-shadow:0 0 18px color-mix(in srgb,var(--fx,#fff) 45%,transparent)}
+#fxg[hidden]{display:none}
+.fx-lights{position:fixed;left:0;right:0;top:env(safe-area-inset-top,0px);display:flex;justify-content:space-between;padding:0 6px}
+.fx-lights i{display:block;width:9px;height:13px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;animation:fxb 1.4s ease-in-out infinite alternate}
+.fx-lights i:nth-child(odd){margin-top:5px}
+@keyframes fxb{from{opacity:.3}to{opacity:1}}
+.fx-c{position:fixed;font-size:44px;line-height:1}
+.fx-tl{top:calc(env(safe-area-inset-top,0px) + 4px);left:10px}.fx-tr{top:calc(env(safe-area-inset-top,0px) + 4px);right:10px}
+.fx-bl{bottom:calc(env(safe-area-inset-bottom,0px) + 4px);left:10px}.fx-br{bottom:calc(env(safe-area-inset-bottom,0px) + 4px);right:10px}
+.fx-c.sw{transform-origin:top center;animation:fxs 3s ease-in-out infinite alternate}
+@keyframes fxs{from{transform:rotate(-8deg)}to{transform:rotate(8deg)}}
+html[data-fx]::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;background:radial-gradient(800px 420px at 50% 0%,color-mix(in srgb,var(--fx) 22%,transparent),transparent)}
+html[data-fx] .card{border-color:color-mix(in srgb,var(--fx) 65%,transparent)}
+html[data-fx] .chip[aria-pressed="true"]{background:var(--fx);border-color:var(--fx);color:#0a0f22}
+html[data-fx] .cta:hover{background:var(--fx);border-color:var(--fx);color:#0a0f22}
+html[data-fx] h2{text-shadow:0 0 18px color-mix(in srgb,var(--fx) 60%,transparent)}
+.f .ck{display:flex;align-items:center;gap:8px;color:var(--cream);margin-top:14px}
+.f .ck input{width:auto;display:inline-block;margin:0}
+.srow{flex-wrap:wrap}.srow select{flex:1 1 100%}.srow input{flex:1 1 130px;min-width:0}
+@media (max-width:560px){.fx-c{font-size:32px}}
+@media (prefers-reduced-motion:reduce){.fx-lights i,.fx-c.sw{animation:none}}

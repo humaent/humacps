@@ -35,7 +35,7 @@ function render(){
 }
 function bar(){var ab=$("authBtn");ab.textContent=logged?"Đăng xuất":"Rất vui khi được gặp bạn ♥";ab.dataset.a=logged?"logout":"login";var b=$("adminBar");if(!logged){b.innerHTML="";return}
   b.innerHTML='<div class="adm"><button class="chip" data-a="mode" aria-pressed="'+editing+'">Chế độ quản lý</button>'+(canEdit?'':'<span class="dirty">Tài khoản Claude đang dùng chưa có quyền xuất bản nên thay đổi sẽ không được lưu.</span>')+
-  (editing?'<button class="chip" data-a="add">+ Thêm sản phẩm</button><button class="chip" data-a="groups">Quản lý nhóm</button><button class="chip" data-a="order">Sắp xếp sản phẩm</button><button class="chip" data-a="rules">Sửa luật thuê</button><button class="chip pub" data-a="save"'+(dirty?'':' disabled')+'>Lưu lên GitHub</button>'+(dirty?'<span class="dirty">Có thay đổi chưa lưu lên GitHub</span>':''):'')+'<span id="msg" class="dirty"></span></div>'}
+  (editing?'<button class="chip" data-a="add">+ Thêm sản phẩm</button><button class="chip" data-a="groups">Quản lý nhóm</button><button class="chip" data-a="order">Sắp xếp sản phẩm</button><button class="chip" data-a="fx">Hiệu ứng lễ hội</button><button class="chip" data-a="rules">Sửa luật thuê</button><button class="chip pub" data-a="save"'+(dirty?'':' disabled')+'>Lưu lên GitHub</button>'+(dirty?'<span class="dirty">Có thay đổi chưa lưu lên GitHub</span>':''):'')+'<span id="msg" class="dirty"></span></div>'}
 function mark(){dirty=true;bar();chips();render();rules()}
 
 function shrink(f){return createImageBitmap(f).then(function(bm){var s=Math.min(1,900/Math.max(bm.width,bm.height)),c=document.createElement("canvas");c.width=Math.round(bm.width*s);c.height=Math.round(bm.height*s);c.getContext("2d").drawImage(bm,0,0,c.width,c.height);
@@ -73,6 +73,37 @@ function openEdit(id){
     d.close();mark()};
   d.showModal();
 }
+var FX_DEFAULT={mode:"off",theme:"noel",density:2,greeting:"",showGreeting:true,schedule:[
+{t:"noel",from:"2026-12-10",to:"2026-12-26"},{t:"tetTay",from:"2026-12-27",to:"2027-01-03"},{t:"tetTa",from:"2027-01-23",to:"2027-02-13"},
+{t:"valentine",from:"2027-02-14",to:"2027-02-14"},{t:"phunu",from:"2027-03-06",to:"2027-03-08"},{t:"phunu",from:"2027-10-18",to:"2027-10-20"},{t:"halloween",from:"2027-10-24",to:"2027-10-31"}]};
+function fxLabel(k){return k==="none"?"Không có hiệu ứng":(FX.themes[k]?FX.themes[k].label:k)}
+function openFx(){var d=$("dlg"),F=JSON.parse(JSON.stringify(S.fx)),keys=Object.keys(FX.themes).filter(function(k){return k!=="none"});
+  function opts(sel){return keys.map(function(k){return '<option value="'+k+'"'+(k===sel?' selected':'')+'>'+esc(FX.themes[k].label)+'</option>'}).join("")}
+  function collect(){F.mode=$("fzm").value;F.theme=$("fzt").value;F.density=+$("fzd").value;F.greeting=$("fzg").value.trim();F.showGreeting=$("fzs").checked;
+    F.schedule=F.schedule.map(function(r,i){return {t:d.querySelector('[data-st="'+i+'"]').value,from:d.querySelector('[data-sf="'+i+'"]').value,to:d.querySelector('[data-se="'+i+'"]').value}})}
+  function vis(){collect();$("fzl").style.display=F.mode==="manual"?"":"none";$("fzsch").style.display=F.mode==="auto"?"":"none";$("fzn").textContent=fxLabel(FX.resolve(F))}
+  function paint(msg){
+    d.innerHTML='<div class="f"><h2>Hiệu ứng lễ hội</h2><p class="note">Đang áp dụng: <b id="fzn"></b></p>'+
+    '<label>Chế độ<select id="fzm"><option value="off"'+(F.mode==="off"?' selected':'')+'>Tắt hiệu ứng</option><option value="manual"'+(F.mode==="manual"?' selected':'')+'>Thủ công (tự chọn một chủ đề)</option><option value="auto"'+(F.mode==="auto"?' selected':'')+'>Tự động theo lịch</option></select></label>'+
+    '<label id="fzl">Chủ đề<select id="fzt">'+opts(F.theme)+'</select></label>'+
+    '<label>Số lượng hạt rơi<select id="fzd"><option value="1"'+(F.density===1?' selected':'')+'>Ít</option><option value="2"'+(F.density===2?' selected':'')+'>Vừa</option><option value="3"'+(F.density===3?' selected':'')+'>Nhiều</option></select></label>'+
+    '<label>Lời chúc (để trống sẽ dùng lời chúc mặc định của chủ đề)<input id="fzg" value="'+esc(F.greeting||"")+'"></label>'+
+    '<label class="ck"><input type="checkbox" id="fzs"'+(F.showGreeting!==false?' checked':'')+'> Hiện lời chúc phía trên trang</label>'+
+    '<fieldset id="fzsch"><legend>Lịch tự động (tính cả ngày bắt đầu và ngày kết thúc)</legend>'+
+    F.schedule.map(function(r,i){return '<div class="grow srow"><select data-st="'+i+'">'+opts(r.t)+'</select><input type="date" data-sf="'+i+'" value="'+esc(r.from)+'" aria-label="Từ ngày"><input type="date" data-se="'+i+'" value="'+esc(r.to)+'" aria-label="Đến ngày"><button class="chip" data-sd="'+i+'">Xóa</button></div>'}).join("")+
+    '<button class="chip" id="fza">+ Thêm mốc</button></fieldset>'+
+    '<p class="note" id="fze">'+esc(msg||"")+'</p><div class="acts"><button class="chip" id="fzp">Xem thử</button><button class="chip" id="fzx">Hủy</button><button class="chip pub" id="fzv">Lưu</button></div></div>';
+    [].forEach.call(d.querySelectorAll("select,input"),function(e){e.onchange=vis});
+    [].forEach.call(d.querySelectorAll("[data-sd]"),function(b){b.onclick=function(){collect();F.schedule.splice(+b.dataset.sd,1);paint()}});
+    $("fza").onclick=function(){collect();F.schedule.push({t:keys[0],from:FX.today(),to:FX.today()});paint()};
+    $("fzp").onclick=function(){collect();FX.apply(F);$("fze").textContent=FX.resolve(F)==="none"?"Chế độ này hiện không có hiệu ứng nào được bật.":"Đang xem thử, bấm Lưu để giữ lại."};
+    $("fzx").onclick=function(){d.close()};
+    $("fzv").onclick=function(){collect();var bad=F.schedule.findIndex(function(r){return !r.from||!r.to||r.from>r.to});
+      if(F.mode==="auto"&&bad>-1){$("fze").textContent="Mốc "+(bad+1)+": ngày bắt đầu phải trước hoặc bằng ngày kết thúc.";return}
+      S.fx=F;d.close();mark()};
+    vis()}
+  d.onclose=function(){d.onclose=null;FX.apply(S.fx)};
+  paint();d.showModal()}
 function openOrder(){var d=$("dlg"),f="";
   function draw(keep){
     var l=S.items.filter(function(x){return !f||gs(x).indexOf(f)>-1});
@@ -179,6 +210,7 @@ document.addEventListener("click",function(e){var b=e.target.closest("[data-a]")
   else if(a==="groups")openGroups();
   else if(a==="rules")openRules();
   else if(a==="order")openOrder();
+  else if(a==="fx")openFx();
   else if(a==="save")save();
   else if(a==="del"){if(b.dataset.arm){S.items=S.items.filter(function(d){return d.id!==id});mark()}
     else{b.dataset.arm=1;b.textContent="Bấm lại để xóa";setTimeout(function(){delete b.dataset.arm;b.textContent="Xóa"},3000)}}
@@ -190,6 +222,6 @@ var szf=document.createElement("select");szf.id="szf";szf.setAttribute("aria-lab
 szf.innerHTML='<option value="">Size: tất cả</option>'+SIZES.concat([FREE]).map(function(z){return '<option value="'+z+'">'+(z===FREE?FREE:'Size '+z)+'</option>'}).join("");
 $("sort").parentNode.insertBefore(szf,$("sort"));szf.onchange=render;
 $("q").oninput=render;$("sort").onchange=render;
-fetch("data.json",{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){S=j;loaded=true;S.items.forEach(function(d){d.g=gs(d)});chips();render();rules()}).catch(function(){$("grid").innerHTML='<p class="empty">Không tải được data.json. Hãy mở trang qua GitHub Pages hoặc một máy chủ web, không mở trực tiếp file.</p>'});
+fetch("data.json",{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){S=j;loaded=true;S.fx=Object.assign(JSON.parse(JSON.stringify(FX_DEFAULT)),S.fx||{});FX.apply(S.fx);S.items.forEach(function(d){d.g=gs(d)});chips();render();rules()}).catch(function(){$("grid").innerHTML='<p class="empty">Không tải được data.json. Hãy mở trang qua GitHub Pages hoặc một máy chủ web, không mở trực tiếp file.</p>'});
 try{logged=sessionStorage.getItem("hm")==="1"}catch(x){}bar();
 var rd=$("rulesDlg");$("rulesBtn").onclick=function(){rd.showModal()};$("rx2").onclick=function(){rd.close()};rd.onclick=function(e){if(e.target===rd)rd.close()};
