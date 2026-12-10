@@ -27,3 +27,9 @@ Có thể sửa tay `data.json` trực tiếp trên github.com. Đường dẫn 
 
 ## Về mật khẩu quản trị
 Màn hình đăng nhập chỉ ẩn công cụ với khách, không phải bảo mật thật (trang tĩnh, ai cũng xem được mã nguồn). Việc lưu thật sự cần token có quyền ghi vào kho, nên người không có token không sửa được trang công khai.
+
+## Feedback khách thuê
+- Nút "Feedback khách thuê" ở đầu trang mở thẻ riêng (địa chỉ `#feedback`) với bộ lọc theo nhóm, bấm ảnh để xem lớn.
+- Quản lý: vào chế độ quản lý, mở thẻ Feedback, bấm "+ Thêm ảnh feedback" (chọn nhiều ảnh, chọn nhóm, ghi chú), sau đó "Lưu lên GitHub". Ảnh nằm trong `images/feedback/`, dữ liệu nằm trong `data.json` (mục `fb`).
+- Nhóm dùng chung với sản phẩm: đổi tên hoặc thứ tự nhóm sẽ đổi theo ở cả hai thẻ, nhóm đang có sản phẩm hoặc feedback thì không xóa được.
+- Xóa ảnh feedback chỉ gỡ khỏi trang, file ảnh cũ vẫn nằm trong kho, bạn có thể xóa tay trong `images/feedback/` để dọn.
