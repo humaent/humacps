@@ -159,19 +159,45 @@ function rules(){var R=S.rules;
     return '<tr><th scope="row">'+esc(r.k)+'</th>'+(r.b?'<td>'+ml(r.a)+'</td><td>'+ml(r.b)+'</td>':'<td colspan="2">'+ml(r.a)+'</td>')+'</tr>'}).join("")+'</tbody>';
   $("notes").innerHTML=R.notes.map(function(n){return '<li>'+esc(n)+'</li>'}).join("")}
 function openRules(){var R=JSON.parse(JSON.stringify(S.rules)),d=$("dlg");
-  function collect(){R.hours=lines($("rh").value);R.cols=[$("c0").value.trim()||"Cột 1",$("c1").value.trim()||"Cột 2"];R.notes=lines($("rn").value);
-    R.rows=R.rows.map(function(r,i){return {k:d.querySelector('[data-k="'+i+'"]').value.trim(),a:d.querySelector('[data-a2="'+i+'"]').value.trim(),b:d.querySelector('[data-b="'+i+'"]').value.trim()}})}
+  R.rows.forEach(function(r){r.split=!!r.b});
+  d.classList.add("wide");
+  d.onclose=function(){d.classList.remove("wide");d.onclick=d.onchange=d.oninput=d.onclose=null};
+  function fit(e){e.style.height="auto";e.style.height=(e.scrollHeight+2)+"px"}
+  function fitAll(){[].forEach.call(d.querySelectorAll("textarea"),fit)}
+  function collect(){
+    R.hours=[].map.call(d.querySelectorAll("[data-h]"),function(x){return x.value.trim()});
+    R.cols=[$("c0").value.trim()||"Cột 1",$("c1").value.trim()||"Cột 2"];
+    R.rows=R.rows.map(function(r,i){var q=function(a){return d.querySelector('['+a+'="'+i+'"]')},sp=q("data-k").closest("tr").dataset.sp==="1";
+      return {k:q("data-k").value.trim(),a:q("data-a2").value.trim(),b:sp?q("data-b").value.trim():"",split:sp}});
+    R.notes=[].map.call(d.querySelectorAll("[data-n]"),function(x){return x.value.trim()})}
+  function rowHtml(r,i){var n=R.rows.length;
+    return '<tr data-sp="'+(r.split?1:0)+'"><th scope="row"><textarea data-k="'+i+'" rows="1" aria-label="Tên mục">'+esc(r.k)+'</textarea>'+
+      '<div class="rctl"><button class="chip sm" data-mv="rows:'+i+':-1"'+(i?'':' disabled')+' aria-label="Chuyển lên">↑</button><button class="chip sm" data-mv="rows:'+i+':1"'+(i===n-1?' disabled':'')+' aria-label="Chuyển xuống">↓</button><button class="chip sm" data-x="rows:'+i+'">Xóa</button></div>'+
+      '<label class="mg"><input type="checkbox" data-rm="'+i+'"'+(r.split?' checked':'')+'> Tách 2 cột</label></th>'+
+      (r.split?'<td><textarea data-a2="'+i+'" rows="2" aria-label="Nội dung cột 1">'+esc(r.a)+'</textarea></td><td><textarea data-b="'+i+'" rows="2" aria-label="Nội dung cột 2">'+esc((r.b||"").trim())+'</textarea></td>'
+              :'<td colspan="2"><textarea data-a2="'+i+'" rows="2" aria-label="Nội dung (chung cho 2 cột)">'+esc(r.a)+'</textarea></td>')+'</tr>'}
   function paint(){
-    d.innerHTML='<div class="f"><h2>Sửa luật thuê đồ</h2><label>Thời gian làm việc (mỗi dòng một mục)<textarea id="rh" rows="2">'+esc(R.hours.join("\n"))+'</textarea></label>'+
-    '<div class="row2"><label>Tên cột 1<input id="c0" value="'+esc(R.cols[0])+'"></label><label>Tên cột 2<input id="c1" value="'+esc(R.cols[1])+'"></label></div>'+
-    R.rows.map(function(r,i){return '<fieldset><legend>Mục '+(i+1)+'</legend><label>Tên mục<input data-k="'+i+'" value="'+esc(r.k)+'"></label><label>Nội dung cột 1 (nếu ô cột 2 để trống thì áp dụng chung cho cả hai)<textarea data-a2="'+i+'" rows="3">'+esc(r.a)+'</textarea></label><label>Nội dung cột 2<textarea data-b="'+i+'" rows="3">'+esc(r.b||"")+'</textarea></label><button class="chip" data-rd="'+i+'">Xóa mục</button></fieldset>'}).join("")+
-    '<button class="chip" id="ra">+ Thêm mục</button><label>Ghi chú (mỗi dòng một ý)<textarea id="rn" rows="7">'+esc(R.notes.join("\n"))+'</textarea></label><div class="acts"><button class="chip" id="rx">Hủy</button><button class="chip pub" id="rs">Lưu</button></div></div>';
-    [].forEach.call(d.querySelectorAll("[data-rd]"),function(b){b.onclick=function(){collect();R.rows.splice(+b.dataset.rd,1);paint()}});
-    $("ra").onclick=function(){collect();R.rows.push({k:"",a:"",b:""});paint()};
+    d.innerHTML='<div class="f"><h2>Sửa luật thuê đồ</h2><p class="note">Sửa trực tiếp trong bảng, bố cục giống phần hiển thị. Tick "Tách 2 cột" khi nội dung mỗi cột khác nhau, bỏ tick để dùng chung một ô.</p>'+
+    '<div class="ehours"><b>Thời gian làm việc</b>'+R.hours.map(function(h,i){return '<span class="ei"><input data-h="'+i+'" value="'+esc(h)+'" aria-label="Thời gian làm việc"><button class="chip sm" data-x="hours:'+i+'" aria-label="Xóa">×</button></span>'}).join("")+'<button class="chip sm" data-add="hours">+ Thêm</button></div>'+
+    '<div class="tw"><table class="edt"><thead><tr><th>Luật</th><th><input id="c0" value="'+esc(R.cols[0])+'" aria-label="Tên cột 1"></th><th><input id="c1" value="'+esc(R.cols[1])+'" aria-label="Tên cột 2"></th></tr></thead><tbody>'+R.rows.map(rowHtml).join("")+'</tbody></table></div>'+
+    '<button class="chip" data-add="rows">+ Thêm mục</button>'+
+    '<h3 class="nh">#Note</h3><ul class="enotes">'+R.notes.map(function(n,i){return '<li><textarea data-n="'+i+'" rows="1" aria-label="Ghi chú">'+esc(n)+'</textarea><span class="nctl"><button class="chip sm" data-mv="notes:'+i+':-1"'+(i?'':' disabled')+' aria-label="Chuyển lên">↑</button><button class="chip sm" data-mv="notes:'+i+':1"'+(i===R.notes.length-1?' disabled':'')+' aria-label="Chuyển xuống">↓</button><button class="chip sm" data-x="notes:'+i+'">Xóa</button></span></li>'}).join("")+'</ul>'+
+    '<button class="chip" data-add="notes">+ Thêm ghi chú</button>'+
+    '<div class="acts"><button class="chip" id="rx">Hủy</button><button class="chip pub" id="rs">Lưu</button></div></div>';
     $("rx").onclick=function(){d.close()};
-    $("rs").onclick=function(){collect();R.rows=R.rows.filter(function(r){return r.k||r.a});S.rules=R;d.close();mark()};
-  }
-  paint();d.showModal()}
+    $("rs").onclick=function(){collect();
+      var rows=R.rows.filter(function(r){return r.k||r.a||r.b}).map(function(r){return {k:r.k,a:r.a,b:r.split?(r.b||" "):""}});
+      S.rules={hours:R.hours.filter(Boolean),cols:R.cols,rows:rows,notes:R.notes.filter(Boolean)};d.close();mark()};
+    if(d.open)fitAll()}
+  d.onclick=function(e){var b=e.target.closest("[data-mv],[data-x],[data-add]");if(!b)return;collect();
+    if(b.dataset.add){var l=b.dataset.add;R[l].push(l==="rows"?{k:"",a:"",b:"",split:false}:"")}
+    else if(b.dataset.x){var p=b.dataset.x.split(":");R[p[0]].splice(+p[1],1)}
+    else{var q=b.dataset.mv.split(":"),i=+q[1],j=i+(+q[2]),arr=R[q[0]];if(j<0||j>=arr.length)return;var t=arr[i];arr[i]=arr[j];arr[j]=t}
+    paint()};
+  d.onchange=function(e){var cb=e.target.closest("[data-rm]");if(!cb)return;collect();var r=R.rows[+cb.dataset.rm];
+    if(cb.checked){r.split=true}else{if((r.b||"").trim())r.a=(r.a?r.a+"\n":"")+r.b.trim();r.b="";r.split=false}paint()};
+  d.oninput=function(e){if(e.target.tagName==="TEXTAREA")fit(e.target)};
+  paint();d.showModal();fitAll()}
 function tok(){try{return sessionStorage.getItem("ght")||""}catch(x){return ""}}
 function b64(t){var b=new TextEncoder().encode(t),r="";b.forEach(function(c){r+=String.fromCharCode(c)});return btoa(r)}
 function blob64(b){return new Promise(function(res,rej){var r=new FileReader();r.onload=function(){res(r.result.split(",")[1])};r.onerror=rej;r.readAsDataURL(b)})}

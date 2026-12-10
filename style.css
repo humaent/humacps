@@ -117,3 +117,24 @@ html[data-fx] h2{text-shadow:0 0 18px color-mix(in srgb,var(--fx) 60%,transparen
 .srow{flex-wrap:wrap}.srow select{flex:1 1 100%}.srow input{flex:1 1 130px;min-width:0}
 @media (max-width:560px){.fx-c{font-size:32px}}
 @media (prefers-reduced-motion:reduce){.fx-lights i,.fx-c.sw{animation:none}}
+
+/* ===== Sửa luật thuê đồ: bố cục giống phần hiển thị ===== */
+#dlg.wide{max-width:980px}
+.ehours{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:center;margin:12px 0 18px}
+.ei{display:inline-flex;gap:4px;align-items:center}
+.f .ei input{display:inline-block;width:200px;margin:0;text-align:center}
+.chip.sm{padding:0 10px;font-size:13px;line-height:1.7}
+.edt{min-width:680px;table-layout:fixed}
+.edt th,.edt td{padding:8px;vertical-align:top}
+.edt thead th input{margin:0;text-align:center;font-weight:800}
+.edt tbody th{width:160px}
+.edt textarea{margin:0;resize:vertical;overflow:hidden;min-height:40px;text-align:center}
+.edt tbody th textarea{font-weight:700}
+.rctl{display:flex;gap:4px;justify-content:center;margin-top:6px;flex-wrap:wrap}
+.f .mg{display:flex;align-items:center;justify-content:center;gap:6px;font-size:13px;color:var(--mut);margin:8px 0 0}
+.f .mg input{display:inline-block;width:auto;margin:0}
+.f>.chip{margin-top:12px}
+.enotes{margin:0 0 4px;padding-left:22px}
+.enotes li{display:flex;gap:8px;align-items:flex-start;margin:8px 0}
+.enotes textarea{margin:0;flex:1;resize:vertical;overflow:hidden;min-height:40px}
+.nctl{display:flex;gap:4px;flex:none;margin-top:6px}
