@@ -17,13 +17,13 @@
 </head>
 <body>
 <div class="wrap">
-  <section class="hero"><h1 class="sr">Huma Cosplay Shop</h1><img src="images/hero.jpg" alt="Huma Cosplay Shop, cho thuê cosplay"><p class="lead">Chuyên cho thuê trang phục cosplay. Chọn bộ bạn thích, xem giá thuê theo từng mục đích và nhắn shop để giữ slot.</p><a class="cta" href="#shop">Xem danh sách thuê</a><button class="cta" id="rulesBtn" type="button">Luật thuê đồ</button><button class="cta" id="fbBtn" type="button">Feedback khách thuê</button></section>
+  <section class="hero"><h1 class="sr">Huma Cosplay Shop</h1><img src="images/hero.jpg" alt="Huma Cosplay Shop, cho thuê cosplay"><p class="lead">Chuyên cho thuê trang phục cosplay. Chọn bộ bạn thích, xem giá thuê theo từng mục đích và nhắn shop để giữ slot.</p><a class="cta" href="#shop">Xem danh sách thuê</a><button class="cta" id="rulesBtn" type="button">Luật thuê đồ</button></section>
   <svg class="planets" viewBox="0 0 1000 70" aria-hidden="true"><line x1="8" y1="35" x2="992" y2="35"/><circle cx="70" cy="35" r="13"/><circle cx="160" cy="35" r="24"/><path d="M146 26l16-10M142 36l28-16M148 46l24-13M158 54l14-8"/><circle cx="245" cy="35" r="10"/><circle cx="330" cy="35" r="15"/><path d="M398 12l3 6 6 3-6 3-3 6-3-6-6-3 6-3z"/><circle cx="480" cy="35" r="30"/><path d="M462 20l22-10M456 32l36-16M458 44l34-16M468 54l22-8"/><circle cx="620" cy="35" r="20"/><ellipse cx="620" cy="35" rx="42" ry="9"/><circle cx="740" cy="35" r="22"/><path d="M728 28l12-8M724 38l22-12"/><circle cx="830" cy="35" r="14"/><circle cx="915" cy="35" r="10"/><path d="M955 22l2 4 4 2-4 2-2 4-2-4-4-2 4-2z"/></svg>
 
   <dialog id="rulesDlg" class="rd" aria-labelledby="rt"><div class="rdh"><h2 id="rt">Luật thuê đồ</h2><button class="x" id="rx2" aria-label="Đóng">×</button></div><div class="rbody"><p class="hours" id="hours"></p><div class="tw"><table id="rtable"></table></div><h3 class="nh">#Note</h3><ul id="notes"></ul></div></dialog>
-  <div id="adminBar"></div>
   <main id="shop">
     <h2>Danh sách cho thuê</h2>
+    <div id="adminBar"></div>
     <div class="bar" id="chips" role="group" aria-label="Nhóm nhân vật"></div>
     <div class="bar2">
       <input id="q" type="search" placeholder="Tìm nhân vật" aria-label="Tìm nhân vật">
@@ -37,20 +37,11 @@
     <div class="grid" id="grid"></div>
   </main>
 
-  <section id="fbsec" hidden>
-    <h2>Feedback khách thuê</h2>
-    <p class="fbintro">Hình ảnh khách thuê đồ tại Huma. Chọn nhóm để xem feedback của từng loại trang phục.</p>
-    <p><a class="back" href="#shop">← Về danh sách thuê</a></p>
-    <div class="bar" id="fbChips" role="group" aria-label="Nhóm đồ"></div>
-    <div class="fbgrid" id="fbGrid"></div>
-  </section>
-
   <svg class="planets" viewBox="0 0 1000 70" aria-hidden="true"><line x1="8" y1="35" x2="992" y2="35"/><circle cx="70" cy="35" r="13"/><circle cx="160" cy="35" r="24"/><path d="M146 26l16-10M142 36l28-16M148 46l24-13M158 54l14-8"/><circle cx="245" cy="35" r="10"/><circle cx="330" cy="35" r="15"/><path d="M398 12l3 6 6 3-6 3-3 6-3-6-6-3 6-3z"/><circle cx="480" cy="35" r="30"/><path d="M462 20l22-10M456 32l36-16M458 44l34-16M468 54l22-8"/><circle cx="620" cy="35" r="20"/><ellipse cx="620" cy="35" rx="42" ry="9"/><circle cx="740" cy="35" r="22"/><path d="M728 28l12-8M724 38l22-12"/><circle cx="830" cy="35" r="14"/><circle cx="915" cy="35" r="10"/><path d="M955 22l2 4 4 2-4 2-2 4-2-4-4-2 4-2z"/></svg>
 
   <footer><span class="brandf">Huma Cosplay Shop</span>Chỉ cho thuê, không bán ·</br>· Đặt lịch qua Facebook: <a href="https://www.facebook.com/humacosplayshop">Huma Cosplay Shop</a> · Giá tính bằng nghìn đồng (k) ·</br></br> <button class="chip" id="authBtn" data-a="login">Rất vui khi được gặp bạn ♥</button></footer>
 </div>
 
-<dialog id="fbv" class="fbv" aria-label="Xem ảnh feedback"><button class="x fbx" id="fbx" aria-label="Đóng">×</button><img id="fbimg" alt=""><div class="fbc" id="fbcap"></div><div class="fbn"><button class="chip" id="fbp" aria-label="Ảnh trước">‹ Trước</button><button class="chip" id="fbnx" aria-label="Ảnh sau">Sau ›</button></div></dialog>
 <dialog id="dlg"></dialog>
 <script src="effects.js"></script>
 <script src="app.js"></script>

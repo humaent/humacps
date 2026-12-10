@@ -1,7 +1,7 @@
 var $=function(i){return document.getElementById(i)};
 function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
-var S={groups:[],items:[],fb:[],rules:{hours:[],cols:["",""],rows:[],notes:[]}};
-var cat="",fcat="",view="shop",logged=false,canEdit=true,editing=false,dirty=false,art=null,assets=true,SESS={},PEND={},GH={owner:"humaent",repo:"humacps"},loaded=false;
+var S={groups:[],items:[],rules:{hours:[],cols:["",""],rows:[],notes:[]}};
+var cat="",logged=false,canEdit=true,editing=false,dirty=false,art=null,assets=true,SESS={},PEND={},GH={owner:"humaent",repo:"humacps"},loaded=false;
 var SIZES=["XS","S","M","L","XL","2XL","3XL"],FREE="Free size";
 function szs(d){return Array.isArray(d.sz)?d.sz:[]}
 function szText(d){var a=szs(d);if(a.indexOf(FREE)>-1)return FREE;
@@ -35,10 +35,10 @@ function render(){
 }
 function bar(){var ab=$("authBtn");ab.textContent=logged?"Đăng xuất":"Rất vui khi được gặp bạn ♥";ab.dataset.a=logged?"logout":"login";var b=$("adminBar");if(!logged){b.innerHTML="";return}
   b.innerHTML='<div class="adm"><button class="chip" data-a="mode" aria-pressed="'+editing+'">Chế độ quản lý</button>'+(canEdit?'':'<span class="dirty">Tài khoản Claude đang dùng chưa có quyền xuất bản nên thay đổi sẽ không được lưu.</span>')+
-  (editing?''+(view==="fb"?'<button class="chip" data-a="fbadd">+ Thêm ảnh feedback</button>':'<button class="chip" data-a="add">+ Thêm sản phẩm</button>')+'<button class="chip" data-a="groups">Quản lý nhóm</button>'+(view==="fb"?'':'<button class="chip" data-a="order">Sắp xếp sản phẩm</button>')+'<button class="chip" data-a="fx">Hiệu ứng lễ hội</button><button class="chip" data-a="rules">Sửa luật thuê</button><button class="chip pub" data-a="save"'+(dirty?'':' disabled')+'>Lưu lên GitHub</button>'+(dirty?'<span class="dirty">Có thay đổi chưa lưu lên GitHub</span>':''):'')+'<span id="msg" class="dirty"></span></div>'}
-function mark(){dirty=true;bar();chips();render();rules();fbChips();fbRender()}
+  (editing?'<button class="chip" data-a="add">+ Thêm sản phẩm</button><button class="chip" data-a="groups">Quản lý nhóm</button><button class="chip" data-a="order">Sắp xếp sản phẩm</button><button class="chip" data-a="fx">Hiệu ứng lễ hội</button><button class="chip" data-a="rules">Sửa luật thuê</button><button class="chip pub" data-a="save"'+(dirty?'':' disabled')+'>Lưu lên GitHub</button>'+(dirty?'<span class="dirty">Có thay đổi chưa lưu lên GitHub</span>':''):'')+'<span id="msg" class="dirty"></span></div>'}
+function mark(){dirty=true;bar();chips();render();rules()}
 
-function shrink(f,m){return createImageBitmap(f).then(function(bm){var s=Math.min(1,(m||900)/Math.max(bm.width,bm.height)),c=document.createElement("canvas");c.width=Math.round(bm.width*s);c.height=Math.round(bm.height*s);c.getContext("2d").drawImage(bm,0,0,c.width,c.height);
+function shrink(f){return createImageBitmap(f).then(function(bm){var s=Math.min(1,900/Math.max(bm.width,bm.height)),c=document.createElement("canvas");c.width=Math.round(bm.width*s);c.height=Math.round(bm.height*s);c.getContext("2d").drawImage(bm,0,0,c.width,c.height);
   return new Promise(function(res,rej){c.toBlob(function(b){b?res(b):rej()},"image/jpeg",.85)})})}
 
 function openEdit(id){
@@ -104,41 +104,6 @@ function openFx(){var d=$("dlg"),F=JSON.parse(JSON.stringify(S.fx)),keys=Object.
     vis()}
   d.onclose=function(){d.onclose=null;FX.apply(S.fx)};
   paint();d.showModal()}
-function localFb(b,id){var p="images/feedback/"+id+".jpg";SESS[p]=URL.createObjectURL(b);PEND[p]=b;return p}
-function fbList(){return S.fb.filter(function(d){return !fcat||gs(d).indexOf(fcat)>-1})}
-function fbChips(){var all=[{id:"",name:"Tất cả"}].concat(S.groups);
-  $("fbChips").innerHTML=all.map(function(g){var n=S.fb.filter(function(d){return !g.id||gs(d).indexOf(g.id)>-1}).length;
-    return '<button class="chip" data-g="'+esc(g.id)+'" aria-pressed="'+(g.id===fcat)+'">'+esc(g.name)+' ('+n+')</button>'}).join("")}
-function fbRender(){var l=fbList();
-  $("fbGrid").innerHTML=l.length?l.map(function(d,i){var im=safeImg(d.img);
-    return '<figure class="fbi"><button class="fbb" data-fi="'+i+'" aria-label="Xem ảnh lớn"><img src="'+esc(SESS[im]||im)+'" alt="'+esc(d.note||"Feedback khách thuê")+'" loading="lazy"></button>'+(d.note?'<figcaption>'+esc(d.note)+'</figcaption>':'')+
-    (editing?'<div class="acts"><button class="chip" data-a="fbedit" data-id="'+esc(d.id)+'">Sửa</button><button class="chip" data-a="fbdel" data-id="'+esc(d.id)+'">Xóa</button></div>':'')+'</figure>'}).join("")
-    :'<p class="empty">'+(S.fb.length?'Chưa có feedback ở nhóm này.':'Chưa có ảnh feedback nào.')+'</p>'}
-var fbCur=0;
-function fbShow(i){var l=fbList();if(!l.length)return;fbCur=(i+l.length)%l.length;var d=l[fbCur],im=safeImg(d.img);
-  $("fbimg").src=SESS[im]||im;$("fbimg").alt=d.note||"Feedback khách thuê";
-  $("fbcap").innerHTML=(d.note?'<div class="fbnote">'+esc(d.note)+'</div>':'')+'<div class="fbtags">'+gs(d).map(function(g){return '<span>'+esc(grp(g).name)+'</span>'}).join("")+'</div><div class="fbcount">'+(fbCur+1)+' / '+l.length+'</div>'}
-function route(){var f=location.hash==="#feedback";view=f?"fb":"shop";$("shop").hidden=f;$("fbsec").hidden=!f;bar();
-  if(f)$("fbsec").scrollIntoView();else if(location.hash==="#shop")$("shop").scrollIntoView()}
-function openFb(id){var isNew=!id,d=$("dlg"),add=[],busy=false,
-  cur=isNew?{id:"",img:"",g:[],note:""}:JSON.parse(JSON.stringify(S.fb.filter(function(x){return x.id===id})[0]));
-  d.innerHTML='<div class="f"><h2>'+(isNew?"Thêm ảnh feedback":"Sửa ảnh feedback")+'</h2><label>'+(isNew?"Chọn ảnh (có thể chọn nhiều ảnh cùng lúc)":"Đổi sang ảnh khác (tùy chọn)")+'<input id="fbf" type="file" accept="image/*"'+(isNew?' multiple':'')+'></label><div class="fbprev" id="fbp2"></div>'+
-  '<fieldset class="gs" id="fbgs"><legend>Nhóm đồ (chọn một hoặc nhiều)</legend>'+S.groups.map(function(g){return '<label><input type="checkbox" value="'+esc(g.id)+'"'+(gs(cur).indexOf(g.id)>-1?' checked':'')+'> '+esc(g.name)+'</label>'}).join("")+'</fieldset>'+
-  '<label>Ghi chú (tùy chọn, ví dụ tên khách hoặc tên bộ đồ)<input id="fbn" value="'+esc(cur.note||"")+'"></label><p class="note" id="fbe"></p><div class="acts"><button class="chip" id="fbc">Hủy</button><button class="chip pub" id="fbs">Lưu</button></div></div>';
-  function pv(){var h="";(isNew?add:[{img:cur.img}]).forEach(function(x){var im=safeImg(x.img);if(im)h+='<img class="fbt" src="'+esc(SESS[im]||im)+'" alt="">'});$("fbp2").innerHTML=h||'<p class="note">Chưa chọn ảnh</p>'}
-  pv();
-  $("fbf").onchange=function(e){var fs=[].slice.call(e.target.files);if(!fs.length)return;busy=true;$("fbe").textContent="Đang xử lý ảnh...";
-    fs.reduce(function(ch,f){return ch.then(function(){return shrink(f,1200).then(function(b){var nid="f"+Date.now().toString(36)+Math.random().toString(36).slice(2,6),p=localFb(b,nid);if(isNew)add.push({id:nid,img:p});else cur.img=p})})},Promise.resolve())
-    .then(function(){busy=false;$("fbe").textContent="";pv()}).catch(function(){busy=false;$("fbe").textContent="Có ảnh không xử lý được, thử ảnh khác."})};
-  $("fbc").onclick=function(){d.close()};
-  $("fbs").onclick=function(){if(busy)return;var g=[].map.call($("fbgs").querySelectorAll("input:checked"),function(x){return x.value});
-    if(isNew&&!add.length){$("fbe").textContent="Hãy chọn ít nhất một ảnh.";return}
-    if(!g.length){$("fbe").textContent="Chọn ít nhất một nhóm đồ.";return}
-    var note=$("fbn").value.trim();
-    if(isNew){add.slice().reverse().forEach(function(x){S.fb.unshift({id:x.id,img:x.img,g:g,note:note})})}
-    else S.fb=S.fb.map(function(x){return x.id===cur.id?{id:cur.id,img:cur.img,g:g,note:note}:x});
-    d.close();mark()};
-  d.showModal()}
 function openOrder(){var d=$("dlg"),f="";
   function draw(keep){
     var l=S.items.filter(function(x){return !f||gs(x).indexOf(f)>-1});
@@ -171,9 +136,9 @@ function openGroups(){
     '<div class="grow"><input id="ng" placeholder="Tên nhóm mới"><button class="chip" id="nga">Thêm nhóm</button></div><p class="note">'+esc(msg||"")+'</p><div class="acts"><button class="chip pub" id="gx">Xong</button></div></div>';
     [].forEach.call(d.querySelectorAll("input[data-i]"),function(inp){inp.oninput=function(){S.groups[+inp.dataset.i].name=inp.value;mark()}});
     [].forEach.call(d.querySelectorAll("[data-gm]"),function(b){b.onclick=function(){var i=+b.dataset.gm,j=i+(+b.dataset.d);if(j<0||j>=S.groups.length)return;var t=S.groups[i];S.groups[i]=S.groups[j];S.groups[j]=t;mark();draw()}});
-    [].forEach.call(d.querySelectorAll("[data-gd]"),function(b){b.onclick=function(){var g=S.groups[+b.dataset.gd],n=S.items.filter(function(x){return gs(x).indexOf(g.id)>-1}).length,nf=S.fb.filter(function(x){return gs(x).indexOf(g.id)>-1}).length;
-      if(n||nf){draw("Nhóm này còn "+n+" sản phẩm và "+nf+" ảnh feedback. Hãy chuyển sang nhóm khác trước khi xóa.");return}
-      S.groups.splice(+b.dataset.gd,1);if(cat===g.id)cat="";if(fcat===g.id)fcat="";mark();draw()}});
+    [].forEach.call(d.querySelectorAll("[data-gd]"),function(b){b.onclick=function(){var g=S.groups[+b.dataset.gd],n=S.items.filter(function(x){return gs(x).indexOf(g.id)>-1}).length;
+      if(n){draw("Nhóm này còn "+n+" sản phẩm. Hãy chuyển các sản phẩm sang nhóm khác trước khi xóa.");return}
+      S.groups.splice(+b.dataset.gd,1);if(cat===g.id)cat="";mark();draw()}});
     $("nga").onclick=function(){var v=$("ng").value.trim();if(!v)return;S.groups.push({id:"g"+Date.now().toString(36),name:v,h:[160,300,25,50,340][S.groups.length%5]});mark();draw()};
     $("gx").onclick=function(){d.close()};
   }
@@ -222,7 +187,7 @@ function askToken(){var d=$("dlg");
 function save(){
   if(!loaded||!S.items.length){say("Chưa tải được dữ liệu sản phẩm nên không lưu, để tránh ghi đè lên data.json.");return}
   if(!tok()){askToken();return}
-  var used=S.items.map(function(d){return d.img}).concat(S.fb.map(function(d){return d.img})),ps=Object.keys(PEND).filter(function(p){return used.indexOf(p)>-1});
+  var used=S.items.map(function(d){return d.img}),ps=Object.keys(PEND).filter(function(p){return used.indexOf(p)>-1});
   say("Đang lưu lên GitHub...");
   ps.reduce(function(chain,p){return chain.then(function(){return blob64(PEND[p]).then(function(c){return putFile(p,c,"Thêm ảnh "+p)})})},Promise.resolve())
   .then(function(){return putFile("data.json",b64(JSON.stringify(S,null,2)+"\n"),"Cập nhật dữ liệu từ trang quản trị")})
@@ -238,17 +203,13 @@ function local(b,id){var n=id+"-"+Date.now().toString(36)+".jpg",p="images/"+n;S
 document.addEventListener("click",function(e){var b=e.target.closest("[data-a]");if(!b)return;var a=b.dataset.a,id=b.dataset.id;
   if(a==="login")openLogin();
   else if(a==="noimg"){var mm=$("msg");if(mm)mm.textContent="Cần mở trang bằng tài khoản Claude chủ sở hữu hoặc biên tập viên để tải ảnh."}
-  else if(a==="logout"){logged=false;editing=false;try{sessionStorage.removeItem("hm");sessionStorage.removeItem("ght")}catch(x){}bar();render();fbRender()}
-  else if(a==="mode"){editing=!editing;bar();render();fbRender()}
+  else if(a==="logout"){logged=false;editing=false;try{sessionStorage.removeItem("hm");sessionStorage.removeItem("ght")}catch(x){}bar();render()}
+  else if(a==="mode"){editing=!editing;bar();render()}
   else if(a==="add"){S.groups.length?openEdit():openGroups()}
   else if(a==="edit")openEdit(id);
   else if(a==="groups")openGroups();
   else if(a==="rules")openRules();
   else if(a==="order")openOrder();
-  else if(a==="fbadd")openFb();
-  else if(a==="fbedit")openFb(id);
-  else if(a==="fbdel"){if(b.dataset.arm){S.fb=S.fb.filter(function(d){return d.id!==id});mark()}
-    else{b.dataset.arm=1;b.textContent="Bấm lại để xóa";setTimeout(function(){delete b.dataset.arm;b.textContent="Xóa"},3000)}}
   else if(a==="fx")openFx();
   else if(a==="save")save();
   else if(a==="del"){if(b.dataset.arm){S.items=S.items.filter(function(d){return d.id!==id});mark()}
@@ -261,13 +222,6 @@ var szf=document.createElement("select");szf.id="szf";szf.setAttribute("aria-lab
 szf.innerHTML='<option value="">Size: tất cả</option>'+SIZES.concat([FREE]).map(function(z){return '<option value="'+z+'">'+(z===FREE?FREE:'Size '+z)+'</option>'}).join("");
 $("sort").parentNode.insertBefore(szf,$("sort"));szf.onchange=render;
 $("q").oninput=render;$("sort").onchange=render;
-fetch("data.json",{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){S=j;loaded=true;S.fx=Object.assign(JSON.parse(JSON.stringify(FX_DEFAULT)),S.fx||{});FX.apply(S.fx);S.items.forEach(function(d){d.g=gs(d)});S.fb=Array.isArray(S.fb)?S.fb:[];S.fb.forEach(function(d){d.g=gs(d)});chips();render();rules();fbChips();fbRender()}).catch(function(){$("grid").innerHTML='<p class="empty">Không tải được data.json. Hãy mở trang qua GitHub Pages hoặc một máy chủ web, không mở trực tiếp file.</p>'});
+fetch("data.json",{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){S=j;loaded=true;S.fx=Object.assign(JSON.parse(JSON.stringify(FX_DEFAULT)),S.fx||{});FX.apply(S.fx);S.items.forEach(function(d){d.g=gs(d)});chips();render();rules()}).catch(function(){$("grid").innerHTML='<p class="empty">Không tải được data.json. Hãy mở trang qua GitHub Pages hoặc một máy chủ web, không mở trực tiếp file.</p>'});
 try{logged=sessionStorage.getItem("hm")==="1"}catch(x){}bar();
 var rd=$("rulesDlg");$("rulesBtn").onclick=function(){rd.showModal()};$("rx2").onclick=function(){rd.close()};rd.onclick=function(e){if(e.target===rd)rd.close()};
-$("fbChips").onclick=function(e){var b=e.target.closest(".chip");if(!b)return;fcat=b.dataset.g;fbChips();fbRender()};
-$("fbGrid").onclick=function(e){var b=e.target.closest("[data-fi]");if(b){fbShow(+b.dataset.fi);$("fbv").showModal()}};
-$("fbp").onclick=function(){fbShow(fbCur-1)};$("fbnx").onclick=function(){fbShow(fbCur+1)};$("fbx").onclick=function(){$("fbv").close()};
-$("fbv").onclick=function(e){if(e.target===$("fbv"))$("fbv").close()};
-$("fbv").onkeydown=function(e){if(e.key==="ArrowLeft")fbShow(fbCur-1);else if(e.key==="ArrowRight")fbShow(fbCur+1)};
-$("fbBtn").onclick=function(){location.hash="#feedback"};
-addEventListener("hashchange",route);route();

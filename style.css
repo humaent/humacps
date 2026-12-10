@@ -117,24 +117,3 @@ html[data-fx] h2{text-shadow:0 0 18px color-mix(in srgb,var(--fx) 60%,transparen
 .srow{flex-wrap:wrap}.srow select{flex:1 1 100%}.srow input{flex:1 1 130px;min-width:0}
 @media (max-width:560px){.fx-c{font-size:32px}}
 @media (prefers-reduced-motion:reduce){.fx-lights i,.fx-c.sw{animation:none}}
-
-/* ===== Feedback khách thuê ===== */
-#fbsec[hidden]{display:none}
-.fbintro{text-align:center;color:var(--mut);max-width:60ch;margin:-6px auto 16px}
-.back{display:inline-block;color:var(--cream);text-decoration:none;border:1.5px solid var(--line);border-radius:999px;padding:2px 16px;background:var(--panel)}
-.back:hover{background:var(--cream);color:#0a0f22}
-.fbgrid{column-width:230px;column-gap:16px;padding-bottom:10px}
-.fbi{break-inside:avoid;margin:0 0 16px;border:1.5px solid var(--line);border-radius:12px;overflow:hidden;background:var(--panel)}
-.fbb{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in}
-.fbb img{display:block;width:100%;height:auto}
-.fbi figcaption{padding:8px 12px;font-size:15px;text-align:center}
-.fbgrid .empty{column-span:all}
-.fbv{max-width:min(92vw,900px);padding:14px;text-align:center}
-.fbv img{display:block;max-width:100%;max-height:68vh;margin:10px auto 0;object-fit:contain;border-radius:8px}
-.fbx{position:absolute;top:4px;right:10px}
-.fbc{margin-top:10px}.fbnote{font-weight:700;font-size:17px}
-.fbtags span{display:inline-block;margin:4px 3px 0;padding:0 10px;border:1.5px solid var(--line);border-radius:999px;font-size:13px;color:var(--mut)}
-.fbcount{color:var(--mut);font-size:14px;margin-top:4px}
-.fbn{display:flex;justify-content:space-between;margin-top:10px}
-.fbprev{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
-.fbt{width:72px;height:72px;object-fit:cover;border-radius:8px;border:1.5px solid var(--line)}
